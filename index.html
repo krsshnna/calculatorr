@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalQuick — Kerala Tour Package Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kasavu: {
+                            50: '#FFFDF7',
+                            100: '#FDF7E7',
+                            200: '#F9EBC4',
+                            400: '#E6B84C',
+                            500: '#C5911B',
+                            600: '#9E7010'
+                        },
+                        emerald: {
+                            800: '#0D5C3E',
+                            900: '#0A4830',
+                            950: '#062E1F'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-kasavu-200 selection:text-emerald-950">
+
+    <!-- Top Navigation / Kerala Brand Header -->
+    <header class="no-print bg-emerald-950 text-white kasavu-trim-top kasavu-sub-border sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border border-kasavu-400/60 flex items-center justify-center shadow-inner shrink-0">
+                    <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="26" cy="12" r="5" fill="#E6B84C" fill-opacity="0.9"/>
+                        <path d="M11 26C11.5 20.5 13 15.5 15.5 11.5" stroke="#88E5BE" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C12.5 9.5 9 10.2 7 12.5" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C13.5 8 10.5 7 8 7.8" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C17.8 8.5 21 8.5 23 10.2" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C18.5 11 21 12.8 21.8 15" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15 25.5C17.5 20.5 25.5 20.5 28.5 25.5H15Z" fill="#C5911B"/>
+                        <path d="M18.5 25.5C20 22 24 22 25.5 25.5" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M9 26.5H32L29.5 30H12L9 26.5Z" fill="#E6B84C"/>
+                        <path d="M7 33C11 32 14 34 18 33C22 32 25 34 29 33C31 32.5 32.5 32.8 34 33.2" stroke="#5FD3D7" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-kasavu-50">CalQuick</h1>
+                </div>
+            </a>
+
+            <!-- Multi-Page Navigation Switcher -->
+            <nav class="flex items-center gap-1.5 bg-emerald-900/90 p-1 rounded-xl border border-kasavu-400/35">
+                <a href="index.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-kasavu-400 text-emerald-950 shadow-xs transition flex items-center gap-1.5">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                    <span>Calculator</span>
+                </a>
+                <a href="prices.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-kasavu-100 hover:bg-emerald-800 transition flex items-center gap-1.5">
+                    <i data-lucide="indian-rupee" class="w-3.5 h-3.5 text-kasavu-400"></i>
+                    <span>Manual Price Sheet</span>
+                </a>
+                <a href="brochure.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-kasavu-100 hover:bg-emerald-800 transition flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-kasavu-400"></i>
+                    <span>PDF Brochure</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-900/90 hover:bg-emerald-800 text-kasavu-100 border border-kasavu-400/35 transition active:scale-95 cursor-pointer">
+                    <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 text-kasavu-400 hidden"></i>
+                    <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-emerald-300"></i>
+                    <span id="themeToggleLabel" class="hidden sm:inline">Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Calculator Content Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT COLUMN: Inputs & Configuration (7 cols on lg) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- 1. Ordered Route & Nights Builder -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                                <i data-lucide="route" class="w-4 h-4"></i>
+                            </div>
+                            <h2 class="font-display font-bold theme-text-primary text-base">1. Route Sequence &amp; Nights</h2>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" id="shuffleRouteBtn" title="Randomize Route Order"
+                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold theme-gold-badge border hover:opacity-90 active:scale-95 transition cursor-pointer">
+                                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                                <span>Randomize</span>
+                            </button>
+                            <button type="button" id="reverseRouteBtn" title="Reverse Route Order"
+                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold theme-stepper-btn border hover:opacity-90 active:scale-95 transition cursor-pointer">
+                                <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+                                <span>Reverse</span>
+                            </button>
+                            <span id="badgeTotalNights" class="px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-badge border font-mono">
+                                5 Nights
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Add Stop Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b theme-border">
+                            <div class="flex items-center gap-2 flex-1 min-w-[210px]">
+                                <select id="addStopSelect"
+                                    class="flex-1 px-3 py-2 text-xs sm:text-sm font-semibold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <!-- Populated dynamically with current rates from prices.html -->
+                                </select>
+                                <button type="button" id="addStopBtn"
+                                    class="px-3.5 py-2 rounded-xl theme-primary-btn text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-xs active:scale-95 transition cursor-pointer shrink-0">
+                                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                    <span>Add Stop</span>
+                                </button>
+                            </div>
+                            <a href="prices.html"
+                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold theme-gold-badge border hover:opacity-90 transition">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                                <span>Edit All Rates</span>
+                            </a>
+                        </div>
+
+                        <!-- Dynamic Ordered Route Stops List -->
+                        <div id="routeStopsList" class="space-y-2.5">
+                            <!-- Injected dynamically -->
+                        </div>
+
+                        <!-- Trip Metadata for PDF Brochure -->
+                        <div class="pt-4 border-t theme-border">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider theme-text-secondary">Trip &amp; PDF Header Details</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label for="tripIdInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Trip ID</label>
+                                    <input type="text" id="tripIdInput"
+                                        class="w-full px-3 py-2 text-xs sm:text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                                <div>
+                                    <label for="agencyNameInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Agency Name</label>
+                                    <input type="text" id="agencyNameInput"
+                                        class="w-full px-3 py-2 text-xs sm:text-sm font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                                <div>
+                                    <label for="tripStartDateInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Start Date</label>
+                                    <input type="date" id="tripStartDateInput"
+                                        class="w-full px-3 py-2 text-xs sm:text-sm font-mono font-semibold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                                <div>
+                                    <label for="pickupLocationInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Pickup Point &amp; Time</label>
+                                    <input type="text" id="pickupLocationInput"
+                                        class="w-full px-3 py-2 text-xs sm:text-sm font-medium theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="dropLocationInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Drop Point &amp; Time</label>
+                                    <input type="text" id="dropLocationInput"
+                                        class="w-full px-3 py-2 text-xs sm:text-sm font-medium theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Room, Houseboat & Guest Configuration -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg theme-teal-badge border flex items-center justify-center">
+                                <i data-lucide="bed-double" class="w-4 h-4"></i>
+                            </div>
+                            <h2 class="font-display font-bold theme-text-primary text-base">2. Rooms, Extra Persons &amp; Tariff Mode</h2>
+                        </div>
+                        <a href="prices.html" class="text-xs font-bold text-emerald-700 dark:text-kasavu-400 hover:underline flex items-center gap-1">
+                            <span>Open Price Sheet</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+
+                    <div class="p-5 space-y-5">
+                        <!-- Rooms / Extra / Pax Steppers -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div class="p-3.5 rounded-xl theme-card-item border">
+                                <label class="block text-xs font-bold theme-text-secondary mb-2">Rooms / Cabins</label>
+                                <div class="flex items-center justify-between gap-2">
+                                    <button type="button" id="roomsDecBtn" class="w-9 h-9 rounded-lg theme-stepper-btn border flex items-center justify-center cursor-pointer">
+                                        <i data-lucide="minus" class="w-4 h-4"></i>
+                                    </button>
+                                    <input type="number" id="roomsInput" min="1" max="30"
+                                        class="w-14 h-9 text-center font-mono font-bold text-base theme-input border rounded-lg">
+                                    <button type="button" id="roomsIncBtn" class="w-9 h-9 rounded-lg theme-primary-btn flex items-center justify-center cursor-pointer">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl theme-card-item border">
+                                <label class="block text-xs font-bold theme-text-secondary mb-2">Extra Persons</label>
+                                <div class="flex items-center justify-between gap-2">
+                                    <button type="button" id="extraDecBtn" class="w-9 h-9 rounded-lg theme-stepper-btn border flex items-center justify-center cursor-pointer">
+                                        <i data-lucide="minus" class="w-4 h-4"></i>
+                                    </button>
+                                    <input type="number" id="extraPersonsInput" min="0" max="30"
+                                        class="w-14 h-9 text-center font-mono font-bold text-base theme-input border rounded-lg">
+                                    <button type="button" id="extraIncBtn" class="w-9 h-9 rounded-lg theme-primary-btn flex items-center justify-center cursor-pointer">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl theme-card-item border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="totalPaxInput" class="text-xs font-bold theme-text-secondary">Paying Pax</label>
+                                    <button type="button" id="syncPaxBtn" class="hidden text-[11px] font-bold text-amber-600 hover:underline cursor-pointer">Auto</button>
+                                </div>
+                                <input type="number" id="totalPaxInput" min="1" max="100"
+                                    class="w-full h-9 text-center font-mono font-bold text-base theme-input border rounded-lg">
+                            </div>
+                        </div>
+
+                        <!-- Rate Mode Switcher (Per-City Sheet vs Quick Flat Override) -->
+                        <div class="pt-4 border-t theme-border space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider theme-text-secondary">Nightly Tariff Source</span>
+                                <div class="inline-flex p-1 rounded-xl theme-surface-elevated border theme-border">
+                                    <button type="button" id="rateModeCityBtn" class="px-3 py-1 rounded-lg text-xs font-semibold theme-pill-active transition cursor-pointer">
+                                        City Price Sheet
+                                    </button>
+                                    <button type="button" id="rateModeFlatBtn" class="px-3 py-1 rounded-lg text-xs font-semibold theme-pill-inactive transition cursor-pointer">
+                                        Flat Quick Override
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label for="hotelBaseRateInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Flat Hotel Rate (₹/Night)</label>
+                                    <input type="number" id="hotelBaseRateInput" min="0" step="100"
+                                        class="w-full px-3 py-2 text-sm font-mono font-bold theme-input-alt border rounded-xl">
+                                </div>
+                                <div>
+                                    <label for="houseboatBaseRateInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Houseboat Rate (₹/Night)</label>
+                                    <input type="number" id="houseboatBaseRateInput" min="0" step="100"
+                                        class="w-full px-3 py-2 text-sm font-mono font-bold theme-input-alt border rounded-xl">
+                                </div>
+                                <div>
+                                    <label for="extraPersonRateInput" class="block text-[11px] font-semibold theme-text-secondary mb-1">Extra Person (₹/Night)</label>
+                                    <input type="number" id="extraPersonRateInput" min="0" step="50"
+                                        class="w-full px-3 py-2 text-sm font-mono font-bold theme-input-alt border rounded-xl">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Cab & Transport Charges -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg theme-gold-badge border flex items-center justify-center">
+                                <i data-lucide="car" class="w-4 h-4"></i>
+                            </div>
+                            <h2 class="font-display font-bold theme-text-primary text-base">3. Cab &amp; Transport Charges</h2>
+                        </div>
+                        <div class="inline-flex p-1 rounded-xl theme-surface border theme-border">
+                            <button type="button" id="cabModeRouteBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition cursor-pointer">Route Slab</button>
+                            <button type="button" id="cabModeTotalBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition cursor-pointer">Manual Total</button>
+                            <button type="button" id="cabModePerDayBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition cursor-pointer">Per Day</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Route Tariff Slab Mode -->
+                        <div id="cabRouteModeContainer" class="space-y-3.5">
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" id="vehicleSwiftBtn" class="p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-active cursor-pointer">
+                                    <div>
+                                        <div class="font-bold text-sm theme-text-primary">Swift / Dzire</div>
+                                        <div class="text-[11px] theme-text-secondary">4 Seater Sedan</div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold theme-accent-badge border">Base</span>
+                                </button>
+                                <button type="button" id="vehicleErtigaBtn" class="p-3 rounded-xl border text-left transition flex items-center justify-between theme-card-item cursor-pointer">
+                                    <div>
+                                        <div class="font-bold text-sm theme-text-primary">Ertiga</div>
+                                        <div class="text-[11px] theme-text-secondary">6–7 Seater SUV</div>
+                                    </div>
+                                    <span id="ertigaDiffBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold theme-gold-badge border">+₹3,000</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold theme-text-secondary">Select Route Tariff Slab</span>
+                                <span id="routeAutoSyncBadge" class="text-[11px] font-semibold theme-accent-badge border px-2 py-0.5 rounded-full">Auto-matched</span>
+                            </div>
+
+                            <div id="routeTierCards" class="space-y-2.5">
+                                <button type="button" data-route-tier="1" class="w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-item cursor-pointer">
+                                    <div>
+                                        <div id="tier1TitleLabel" class="font-bold text-xs sm:text-sm theme-text-primary">Kochi – Munnar – Thekkady – Alleppey</div>
+                                        <div class="text-[11px] theme-text-secondary">Pickup Kochi · Hills &amp; Backwaters</div>
+                                    </div>
+                                    <span id="tier1PriceLabel" class="font-mono font-extrabold text-sm sm:text-base theme-text-primary shrink-0">₹10,000</span>
+                                </button>
+
+                                <button type="button" data-route-tier="2" class="w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-active cursor-pointer">
+                                    <div>
+                                        <div id="tier2TitleLabel" class="font-bold text-xs sm:text-sm theme-text-primary">Continue to Varkala</div>
+                                        <div class="text-[11px] theme-text-secondary">Includes Varkala Cliff &amp; Beach extension</div>
+                                    </div>
+                                    <span id="tier2PriceLabel" class="font-mono font-extrabold text-sm sm:text-base theme-text-primary shrink-0">₹13,000</span>
+                                </button>
+
+                                <button type="button" data-route-tier="3" class="w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 theme-card-item cursor-pointer">
+                                    <div>
+                                        <div id="tier3TitleLabel" class="font-bold text-xs sm:text-sm theme-text-primary">Continue to Kollam / Trivandrum</div>
+                                        <div class="text-[11px] theme-text-secondary">Full South Kerala / Jatayu / Kovalam loop</div>
+                                    </div>
+                                    <span id="tier3PriceLabel" class="font-mono font-extrabold text-sm sm:text-base theme-text-primary shrink-0">₹17,000</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Manual Total Cab Mode -->
+                        <div id="cabTotalModeContainer" class="hidden">
+                            <label for="cabTotalInput" class="block text-xs font-bold theme-text-secondary mb-1.5">Enter Total Cab Package Cost (₹)</label>
+                            <input type="number" id="cabTotalInput" min="0" step="250" value="0"
+                                class="w-full px-3.5 py-2.5 text-base font-mono font-bold theme-input-alt border rounded-xl">
+                        </div>
+
+                        <!-- Per-Day Cab Mode -->
+                        <div id="cabPerDayModeContainer" class="hidden space-y-1.5">
+                            <label for="cabPerDayInput" class="block text-xs font-bold theme-text-secondary">Enter Per-Day Cab Rate (₹)</label>
+                            <input type="number" id="cabPerDayInput" min="0" step="100" value="0"
+                                class="w-full px-3.5 py-2.5 text-base font-mono font-bold theme-input-alt border rounded-xl">
+                            <div id="cabDaysMultiplierLabel" class="text-xs font-mono theme-text-secondary">× 6 Trip Days = ₹0</div>
+                        </div>
+
+                        <div>
+                            <label for="vehicleNotesInput" class="block text-xs font-semibold theme-text-secondary mb-1">Cab / Driver Notes (Optional)</label>
+                            <input type="text" id="vehicleNotesInput" placeholder="e.g., Tempo Traveller / Innova Crysta / Airport Pickup"
+                                class="w-full px-3 py-2 text-xs sm:text-sm theme-input-alt border rounded-xl">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Sightseeing Add-ons & Agent Margin -->
+                <section class="theme-surface rounded-2xl shadow-sm border overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <h2 class="font-display font-bold theme-text-primary text-base">4. Sightseeing Add-ons &amp; Agent Margin</h2>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="addonsInput" class="block text-xs font-bold theme-text-secondary mb-1.5">Sightseeing / Entry Add-ons (₹)</label>
+                            <input type="number" id="addonsInput" min="0" step="100" value="0"
+                                class="w-full px-3.5 py-2.5 text-sm font-mono font-bold theme-input-alt border rounded-xl">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="marginInput" class="text-xs font-bold theme-text-secondary">Agent Margin</label>
+                                <div class="inline-flex p-0.5 rounded-lg theme-surface-elevated border theme-border">
+                                    <button type="button" id="marginTypeFixedBtn" class="px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition cursor-pointer">₹</button>
+                                    <button type="button" id="marginTypePercentBtn" class="px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition cursor-pointer">%</button>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <span id="marginPrefixSymbol" class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold theme-text-muted">₹</span>
+                                <input type="number" id="marginInput" min="0" step="50" value="0"
+                                    class="w-full pl-7 pr-3 py-2.5 text-sm font-mono font-bold theme-input-alt border rounded-xl">
+                            </div>
+                            <div id="marginCalculatedHint" class="text-[11px] theme-text-muted mt-1">Fixed amount</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: Sticky Live Quote Summary (5 cols on lg) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24">
+                <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 text-white rounded-2xl shadow-xl border-2 border-kasavu-400/70 overflow-hidden">
+                    <div class="px-5 py-4 bg-emerald-950/70 border-b border-kasavu-400/30 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="receipt" class="w-4 h-4 text-kasavu-400"></i>
+                            <h2 class="font-serif font-bold text-lg text-kasavu-50">Package Tariff Summary</h2>
+                        </div>
+                        <span id="summaryDurationBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-900 border border-kasavu-400/40 text-xs font-mono font-bold text-kasavu-100">
+                            5 Nights / 6 Days
+                        </span>
+                    </div>
+
+                    <div class="p-5 space-y-5">
+                        <!-- Active Route Chain -->
+                        <div id="activeRouteDisplay" class="text-xs leading-relaxed bg-emerald-950/50 p-3 rounded-xl border border-emerald-800/80"></div>
+
+                        <!-- Quick Metrics Grid -->
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="p-2.5 rounded-xl bg-emerald-900/60 border border-emerald-800">
+                                <div id="statHotelNights" class="font-mono font-extrabold text-lg text-kasavu-400">4</div>
+                                <div class="text-[11px] text-emerald-200">Hotel Nights</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-emerald-900/60 border border-emerald-800">
+                                <div id="statHouseboatNights" class="font-mono font-extrabold text-lg text-teal-300">1</div>
+                                <div class="text-[11px] text-emerald-200">Houseboat</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-emerald-900/60 border border-emerald-800">
+                                <div id="statRoomsExtra" class="font-mono font-extrabold text-base text-white">1R + 0E</div>
+                                <div class="text-[11px] text-emerald-200">Occupancy</div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Breakdown Lines -->
+                        <div class="space-y-3 text-xs sm:text-sm border-t border-emerald-800 pt-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-semibold text-kasavu-50">Hotel Accommodation</div>
+                                    <div id="hotelFormulaHint" class="text-[11px] text-emerald-300 font-mono">4 nights × ₹2,400/night</div>
+                                </div>
+                                <div id="costHotel" class="font-mono font-bold text-white">₹9,600</div>
+                            </div>
+
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-semibold text-kasavu-50">Alleppey Houseboat</div>
+                                    <div id="houseboatFormulaHint" class="text-[11px] text-teal-300 font-mono">1 night × ₹5,500/night</div>
+                                </div>
+                                <div id="costHouseboat" class="font-mono font-bold text-white">₹5,500</div>
+                            </div>
+
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-semibold text-kasavu-50">Private Cab &amp; Transfers</div>
+                                    <div id="cabFormulaHint" class="text-[11px] text-emerald-300">Swift · Continue to Varkala</div>
+                                </div>
+                                <div id="costCab" class="font-mono font-bold text-white">₹13,000</div>
+                            </div>
+
+                            <div id="rowAddons" class="hidden flex items-center justify-between gap-2">
+                                <span class="font-semibold text-kasavu-50">Sightseeing &amp; Add-ons</span>
+                                <span id="costAddons" class="font-mono font-bold text-white">₹0</span>
+                            </div>
+
+                            <div id="rowMargin" class="hidden flex items-center justify-between gap-2 text-kasavu-400">
+                                <span id="marginRowLabel" class="font-semibold">Agent Margin</span>
+                                <span id="costMargin" class="font-mono font-bold">+ ₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Grand Total & Per Person Banner -->
+                        <div class="p-4 rounded-2xl bg-emerald-950/90 border border-kasavu-400/50 space-y-2">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-kasavu-200">Total Package Cost</span>
+                                <span id="grandTotalDisplay" class="font-serif font-extrabold text-3xl text-kasavu-400">₹28,100</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs border-t border-emerald-800/80 pt-2">
+                                <span class="text-emerald-200">Per-Person Rate <span id="paxCountLabel" class="font-mono text-kasavu-200">(2 Pax)</span></span>
+                                <span id="perPersonDisplay" class="font-mono font-extrabold text-base text-white">₹14,050</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-1 space-y-2.5">
+                            <a href="brochure.html"
+                                class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-kasavu-500 to-kasavu-400 hover:from-kasavu-400 hover:to-kasavu-400 active:scale-[0.99] text-emerald-950 font-display font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 flex items-center justify-center gap-2 transition">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>Open Editable PDF Brochure</span>
+                            </a>
+
+                            <button type="button" id="copyQuoteBtn"
+                                class="w-full py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-700 active:scale-[0.99] text-kasavu-50 border border-kasavu-400/35 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="copy" class="w-4 h-4 text-kasavu-400"></i>
+                                <span>Copy WhatsApp Quote</span>
+                            </button>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" id="previewQuoteBtn"
+                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/85 hover:bg-emerald-800 text-kasavu-100 border border-emerald-700/80 font-medium text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                    <span>Text Preview</span>
+                                </button>
+                                <button type="button" id="resetBtnSummary"
+                                    class="py-2.5 px-3 rounded-xl bg-emerald-900/45 hover:bg-emerald-900/85 text-emerald-200 border border-emerald-800/80 font-medium text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    <span>Reset Trip</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- WhatsApp Quote Preview Modal -->
+    <div id="quotePreviewModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+        <div class="theme-surface border rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 theme-surface-elevated border-b flex items-center justify-between">
+                <h3 class="font-serif font-bold text-lg theme-text-primary">WhatsApp Client Quote Preview</h3>
+                <button type="button" id="closePreviewModalBtn" class="p-1.5 rounded-lg theme-stepper-btn border cursor-pointer">✕</button>
+            </div>
+            <div class="p-5">
+                <pre id="quotePreviewText" class="whitespace-pre-wrap text-xs sm:text-sm font-mono p-4 rounded-xl theme-input-alt border max-h-80 overflow-y-auto"></pre>
+            </div>
+            <div class="px-5 py-3.5 theme-surface-elevated border-t flex justify-end gap-2.5">
+                <button type="button" id="closeModalFooterBtn" class="px-4 py-2 rounded-xl theme-stepper-btn border text-xs font-bold cursor-pointer">Close</button>
+                <button type="button" id="modalCopyBtn" class="px-4 py-2 rounded-xl theme-primary-btn text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy Text</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Toast Notification -->
+    <div id="toastNotification"
+        class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+        <div class="bg-emerald-950 text-kasavu-50 px-4 py-3 rounded-xl shadow-xl border border-kasavu-400/45 flex items-center gap-2.5 text-sm font-medium">
+            <div class="w-6 h-6 rounded-full bg-kasavu-400/20 text-kasavu-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toastMessage">Client quote copied</span>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        let pricingConfig = loadPricingConfig();
+        let state = loadTripState(pricingConfig);
+        let stopCounter = 20;
+
+        function populateAddStopDropdown() {
+            const select = document.getElementById('addStopSelect');
+            const order = ['varkala', 'alleppey', 'thekkady', 'munnar', 'kochi', 'kollam', 'trivandrum'];
+            select.innerHTML = order.map(id => {
+                const d = pricingConfig.destinations[id];
+                const label = d.type === 'houseboat' ? 'Houseboat' : 'Hotel';
+                return `<option value="${id}">${d.name} (${label} — ${formatINR(d.ratePerNight)}/night)</option>`;
+            }).join('');
+        }
+
+        function renderRouteStops() {
+            const container = document.getElementById('routeStopsList');
+            if (!state.routeStops.length) {
+                container.innerHTML = `
+                    <div class="p-6 rounded-xl theme-card-item border text-center text-xs theme-text-muted">
+                        No stops in route. Select a destination above and click <strong>Add Stop</strong>.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.routeStops.map((stop, idx) => {
+                const destCfg = pricingConfig.destinations[stop.destId];
+                const isHouseboat = destCfg.type === 'houseboat';
+                const activeRate = state.useDestinationRates
+                    ? destCfg.ratePerNight
+                    : (isHouseboat ? state.rates.houseboatBase : state.rates.hotelBase);
+                const cardClass = isHouseboat
+                    ? (stop.nights > 0 ? 'theme-teal-active' : 'theme-teal-card')
+                    : (stop.nights > 0 ? 'theme-card-active' : 'theme-card-item');
+
+                return `
+                    <div class="p-3 rounded-xl ${cardClass} border flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 h-6 rounded-lg bg-emerald-900 text-kasavu-100 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                                ${idx + 1}
+                            </span>
+                            <div class="min-w-0">
+                                <div class="font-semibold theme-text-primary text-sm flex items-center gap-1.5 flex-wrap">
+                                    <span>${destCfg.name}</span>
+                                    ${isHouseboat
+                                        ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-md theme-teal-badge border">Houseboat</span>`
+                                        : `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-md theme-gold-badge border">Hotel</span>`
+                                    }
+                                    <span class="text-[11px] font-mono theme-text-muted">${formatINR(activeRate)}/night</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 ml-auto shrink-0">
+                            <button type="button" data-route-action="up" data-uid="${stop.uid}" ${idx === 0 ? 'disabled' : ''}
+                                class="w-7 h-8 rounded-lg theme-stepper-btn border disabled:opacity-35 flex items-center justify-center cursor-pointer">
+                                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" data-route-action="down" data-uid="${stop.uid}" ${idx === state.routeStops.length - 1 ? 'disabled' : ''}
+                                class="w-7 h-8 rounded-lg theme-stepper-btn border disabled:opacity-35 flex items-center justify-center cursor-pointer">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" data-route-action="dec" data-uid="${stop.uid}"
+                                class="w-8 h-8 rounded-lg theme-stepper-btn border flex items-center justify-center cursor-pointer">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <input type="number" data-route-nights="${stop.uid}" value="${stop.nights}" min="0" max="15"
+                                class="w-11 h-8 text-center text-sm font-bold font-mono theme-input border rounded-lg">
+                            <button type="button" data-route-action="inc" data-uid="${stop.uid}"
+                                class="w-8 h-8 rounded-lg theme-primary-btn flex items-center justify-center cursor-pointer">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" data-route-action="remove" data-uid="${stop.uid}"
+                                class="w-7 h-8 rounded-lg text-rose-600 hover:bg-rose-500/10 flex items-center justify-center cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function syncDefaultPaxIfNeeded() {
+            if (!state.paxManuallyOverridden) {
+                state.totalPax = (state.rooms * 2) + state.extraPersons;
+            }
+        }
+
+        function syncRouteTierFromDestinations() {
+            if (state.cabRouteManualOverride) return;
+            const activeDestIds = new Set(
+                state.routeStops.filter(s => (s.nights || 0) > 0).map(s => s.destId)
+            );
+            if (activeDestIds.has('kollam') || activeDestIds.has('trivandrum')) {
+                state.cabRouteTier = 3;
+            } else if (activeDestIds.has('varkala')) {
+                state.cabRouteTier = 2;
+            } else {
+                state.cabRouteTier = 1;
+            }
+        }
+
+        function updateUI() {
+            pricingConfig = loadPricingConfig();
+            const calc = calculatePackageTotals(state, pricingConfig);
+            saveTripState(state);
+
+            populateAddStopDropdown();
+            renderRouteStops();
+
+            // Metadata inputs
+            document.getElementById('tripIdInput').value = state.tripMeta.tripId;
+            document.getElementById('agencyNameInput').value = state.tripMeta.agencyName;
+            document.getElementById('tripStartDateInput').value = state.tripMeta.startDate;
+            document.getElementById('pickupLocationInput').value = state.tripMeta.pickupInfo;
+            document.getElementById('dropLocationInput').value = state.tripMeta.dropInfo;
+
+            // Rooms / Extra / Pax
+            document.getElementById('roomsInput').value = state.rooms;
+            document.getElementById('extraPersonsInput').value = state.extraPersons;
+            document.getElementById('totalPaxInput').value = state.totalPax;
+
+            const defaultPax = (state.rooms * 2) + state.extraPersons;
+            document.getElementById('syncPaxBtn').classList.toggle('hidden', !(state.paxManuallyOverridden && state.totalPax !== defaultPax));
+
+            // Rate Mode Buttons & Inputs
+            const activeTabClass = 'px-3 py-1 rounded-lg text-xs font-semibold theme-pill-active transition cursor-pointer';
+            const inactiveTabClass = 'px-3 py-1 rounded-lg text-xs font-semibold theme-pill-inactive transition cursor-pointer';
+            document.getElementById('rateModeCityBtn').className = state.useDestinationRates ? activeTabClass : inactiveTabClass;
+            document.getElementById('rateModeFlatBtn').className = !state.useDestinationRates ? activeTabClass : inactiveTabClass;
+
+            document.getElementById('hotelBaseRateInput').value = state.rates.hotelBase;
+            document.getElementById('houseboatBaseRateInput').value = state.rates.houseboatBase;
+            document.getElementById('extraPersonRateInput').value = state.rates.extraPerson;
+
+            // Cab Mode UI
+            const cabTabActive = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-active transition cursor-pointer';
+            const cabTabInactive = 'px-3 py-1.5 rounded-lg text-xs font-semibold theme-pill-inactive transition cursor-pointer';
+            document.getElementById('cabModeRouteBtn').className = state.cabMode === 'route' ? cabTabActive : cabTabInactive;
+            document.getElementById('cabModeTotalBtn').className = state.cabMode === 'total' ? cabTabActive : cabTabInactive;
+            document.getElementById('cabModePerDayBtn').className = state.cabMode === 'perDay' ? cabTabActive : cabTabInactive;
+
+            document.getElementById('cabRouteModeContainer').classList.toggle('hidden', state.cabMode !== 'route');
+            document.getElementById('cabTotalModeContainer').classList.toggle('hidden', state.cabMode !== 'total');
+            document.getElementById('cabPerDayModeContainer').classList.toggle('hidden', state.cabMode !== 'perDay');
+
+            const swiftBtn = document.getElementById('vehicleSwiftBtn');
+            const ertigaBtn = document.getElementById('vehicleErtigaBtn');
+            swiftBtn.className = `p-3 rounded-xl border text-left transition flex items-center justify-between cursor-pointer ${state.cabVehicle === 'swift' ? 'theme-card-active' : 'theme-card-item'}`;
+            ertigaBtn.className = `p-3 rounded-xl border text-left transition flex items-center justify-between cursor-pointer ${state.cabVehicle === 'ertiga' ? 'theme-card-active' : 'theme-card-item'}`;
+
+            const diff1 = pricingConfig.cabTiers[1].ertigaPrice - pricingConfig.cabTiers[1].swiftPrice;
+            document.getElementById('ertigaDiffBadge').textContent = diff1 >= 0 ? `+${formatINR(diff1)}` : formatINR(diff1);
+
+            [1, 2, 3].forEach(id => {
+                const slab = pricingConfig.cabTiers[id];
+                const price = state.cabVehicle === 'ertiga' ? slab.ertigaPrice : slab.swiftPrice;
+                document.getElementById(`tier${id}TitleLabel`).textContent = slab.title;
+                document.getElementById(`tier${id}PriceLabel`).textContent = formatINR(price);
+            });
+
+            document.querySelectorAll('#routeTierCards button[data-route-tier]').forEach(btn => {
+                const tierId = Number(btn.dataset.routeTier);
+                btn.className = `w-full p-3.5 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer ${tierId === state.cabRouteTier ? 'theme-card-active' : 'theme-card-item'}`;
+            });
+
+            document.getElementById('routeAutoSyncBadge').textContent = state.cabRouteManualOverride ? 'Manual slab selected' : 'Auto-matched';
+            document.getElementById('cabDaysMultiplierLabel').textContent = `× ${calc.totalDays} Trip Day${calc.totalDays === 1 ? '' : 's'} = ${formatINR(calc.totalCabCost)}`;
+
+            // Margin UI
+            const mFixed = document.getElementById('marginTypeFixedBtn');
+            const mPercent = document.getElementById('marginTypePercentBtn');
+            if (state.marginType === 'fixed') {
+                mFixed.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition cursor-pointer';
+                mPercent.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition cursor-pointer';
+                document.getElementById('marginPrefixSymbol').textContent = '₹';
+                document.getElementById('marginCalculatedHint').textContent = 'Fixed amount';
+            } else {
+                mPercent.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-active transition cursor-pointer';
+                mFixed.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold theme-pill-inactive transition cursor-pointer';
+                document.getElementById('marginPrefixSymbol').textContent = '%';
+                document.getElementById('marginCalculatedHint').textContent = state.marginValue > 0
+                    ? `${state.marginValue}% = +${formatINR(calc.marginAmount)}`
+                    : 'Percentage on subtotal';
+            }
+
+            // Summary Panel
+            const durationText = `${calc.totalNights} Night${calc.totalNights === 1 ? '' : 's'} / ${calc.totalDays} Day${calc.totalDays === 1 ? '' : 's'}`;
+            document.getElementById('badgeTotalNights').textContent = `${calc.totalNights} Night${calc.totalNights === 1 ? '' : 's'}`;
+            document.getElementById('summaryDurationBadge').textContent = durationText;
+
+            const activeStops = state.routeStops.filter(s => s.nights > 0).map(s => {
+                const d = pricingConfig.destinations[s.destId];
+                return `${d.name}${d.type === 'houseboat' ? ' Houseboat' : ''} (${s.nights}N)`;
+            });
+
+            const routeContainer = document.getElementById('activeRouteDisplay');
+            if (activeStops.length > 0) {
+                routeContainer.innerHTML = `<span class="font-semibold text-kasavu-400">Route:</span> ` +
+                    activeStops.map(stop => `<span class="inline-block bg-emerald-800/85 text-kasavu-50 px-2 py-0.5 rounded-md text-[11px] font-medium mr-1 mb-1 border border-kasavu-400/30">${stop}</span>`).join(' → ');
+            } else {
+                routeContainer.innerHTML = `<span class="text-emerald-300/70">No destinations selected</span>`;
+            }
+
+            document.getElementById('statHotelNights').textContent = calc.hotelNights;
+            document.getElementById('statHouseboatNights').textContent = calc.houseboatNights;
+            document.getElementById('statRoomsExtra').textContent = `${calc.rooms}R + ${calc.extraPersons}E`;
+
+            document.getElementById('hotelFormulaHint').textContent =
+                `${calc.hotelNights} night${calc.hotelNights === 1 ? '' : 's'} × ${formatINR(calc.hotelPerNightRate)}/night`;
+            document.getElementById('costHotel').textContent = formatINR(calc.totalHotelCost);
+
+            document.getElementById('houseboatFormulaHint').textContent =
+                `${calc.houseboatNights} night${calc.houseboatNights === 1 ? '' : 's'} × ${formatINR(calc.houseboatPerNightRate)}/night`;
+            document.getElementById('costHouseboat').textContent = formatINR(calc.totalHouseboatCost);
+
+            const activeVehicleName = state.cabVehicle === 'ertiga' ? 'Ertiga' : 'Swift';
+            const activeTierTitle = (pricingConfig.cabTiers[state.cabRouteTier] || pricingConfig.cabTiers[1]).title;
+            if (state.cabMode === 'route') {
+                document.getElementById('cabFormulaHint').textContent = `${activeVehicleName} · ${activeTierTitle}`;
+            } else if (state.cabMode === 'total') {
+                document.getElementById('cabFormulaHint').textContent = state.vehicleNotes || 'Total trip cab charge';
+            } else {
+                document.getElementById('cabFormulaHint').textContent = `${formatINR(state.cabPerDayRate)}/day × ${calc.totalDays} day${calc.totalDays === 1 ? '' : 's'}`;
+            }
+            document.getElementById('costCab').textContent = formatINR(calc.totalCabCost);
+
+            document.getElementById('rowAddons').classList.toggle('hidden', calc.addonsCost <= 0);
+            document.getElementById('costAddons').textContent = formatINR(calc.addonsCost);
+
+            document.getElementById('rowMargin').classList.toggle('hidden', calc.marginAmount <= 0);
+            document.getElementById('marginRowLabel').textContent = state.marginType === 'percent'
+                ? `Agent Margin (${state.marginValue}%)`
+                : 'Agent Margin';
+            document.getElementById('costMargin').textContent = `+ ${formatINR(calc.marginAmount)}`;
+
+            document.getElementById('grandTotalDisplay').textContent = formatINR(calc.grandTotal);
+            document.getElementById('paxCountLabel').textContent = `(${calc.payingPax} Pax)`;
+            document.getElementById('perPersonDisplay').textContent = formatINR(calc.perPersonPrice);
+
+            lucide.createIcons();
+        }
+
+        function generateWhatsAppQuote() {
+            const calc = calculatePackageTotals(state, pricingConfig);
+            const activeStops = state.routeStops.filter(s => s.nights > 0);
+            const itineraryLines = activeStops.map(stop => {
+                const d = pricingConfig.destinations[stop.destId];
+                const label = d.type === 'houseboat' ? 'Private Houseboat' : 'Hotel';
+                return `• *${d.name}*: ${stop.nights} Night${stop.nights > 1 ? 's' : ''} (${label})`;
+            });
+
+            const durationStr = calc.totalNights > 0
+                ? `${calc.totalNights} Night${calc.totalNights > 1 ? 's' : ''} / ${calc.totalDays} Day${calc.totalDays > 1 ? 's' : ''}`
+                : 'Custom Duration';
+
+            const occupancyParts = [`${calc.rooms} Double Room${calc.rooms > 1 ? 's' : ''}`];
+            if (calc.extraPersons > 0) occupancyParts.push(`${calc.extraPersons} Extra Person${calc.extraPersons > 1 ? 's' : ''}`);
+
+            let vehicleLine = '';
+            if (state.cabMode === 'route') {
+                const vName = state.cabVehicle === 'ertiga' ? 'Ertiga' : 'Swift';
+                const rTitle = (pricingConfig.cabTiers[state.cabRouteTier] || pricingConfig.cabTiers[1]).title;
+                vehicleLine = `• *Transport*: Private AC ${vName} — ${rTitle}`;
+            } else if (state.vehicleNotes.trim()) {
+                vehicleLine = `• *Transport*: ${state.vehicleNotes.trim()}`;
+            } else if (calc.totalCabCost > 0) {
+                vehicleLine = '• *Transport*: Private AC Cab for all transfers & sightseeing';
+            }
+
+            const inclusions = [
+                '• Daily Breakfast at Hotels',
+                calc.houseboatNights > 0 ? '• All Meals (Lunch, Evening Tea/Snacks, Dinner & Breakfast) on Alleppey Houseboat' : null,
+                vehicleLine || null,
+                calc.addonsCost > 0 ? '• Sightseeing / Entry Tickets & Add-ons included' : null,
+                '• Toll, Parking, Driver Bata & Fuel Charges'
+            ].filter(Boolean).join('\n');
+
+            return `🌴 *${state.tripMeta.agencyName} — KERALA PACKAGE* 🌴
+━━━━━━━━━━━━━━━━━━━━
+🆔 *Trip ID:* ${state.tripMeta.tripId}
+🗓️ *Duration:* ${durationStr}
+👥 *Guests:* ${calc.payingPax} Pax (${occupancyParts.join(' + ')})
+
+📍 *STAYS & ITINERARY:*
+${itineraryLines.length ? itineraryLines.join('\n') : '• Custom Kerala Itinerary'}
+
+✅ *PACKAGE INCLUSIONS:*
+${inclusions}
+
+💰 *PACKAGE TARIFF:*
+• *Total Package Cost:* *${formatINR(calc.grandTotal)}*
+• *Per-Person Cost:* *${formatINR(calc.perPersonPrice)}* / person
+
+_Rates are subject to availability at the time of confirmation._ ✨`;
+        }
+
+        function copyTextFallback(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast('Client quote copied to clipboard')).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('Client quote copied to clipboard');
+                });
+            }
+        }
+
+        function bindEvents() {
+            document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+            document.getElementById('addStopBtn').addEventListener('click', () => {
+                const destId = document.getElementById('addStopSelect').value;
+                stopCounter++;
+                state.routeStops.push({ uid: `stop-${stopCounter}`, destId, nights: 1 });
+                state.cabRouteManualOverride = false;
+                syncRouteTierFromDestinations();
+                updateUI();
+            });
+
+            document.getElementById('shuffleRouteBtn').addEventListener('click', () => {
+                if (state.routeStops.length < 2) return;
+                for (let i = state.routeStops.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [state.routeStops[i], state.routeStops[j]] = [state.routeStops[j], state.routeStops[i]];
+                }
+                updateUI();
+                showToast('Route order randomized');
+            });
+
+            document.getElementById('reverseRouteBtn').addEventListener('click', () => {
+                if (state.routeStops.length < 2) return;
+                state.routeStops.reverse();
+                updateUI();
+                showToast('Route order reversed');
+            });
+
+            document.getElementById('routeStopsList').addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-route-action]');
+                if (!btn) return;
+                const action = btn.dataset.routeAction;
+                const uid = btn.dataset.uid;
+                const idx = state.routeStops.findIndex(s => s.uid === uid);
+                if (idx === -1) return;
+
+                if (action === 'up' && idx > 0) {
+                    [state.routeStops[idx - 1], state.routeStops[idx]] = [state.routeStops[idx], state.routeStops[idx - 1]];
+                } else if (action === 'down' && idx < state.routeStops.length - 1) {
+                    [state.routeStops[idx + 1], state.routeStops[idx]] = [state.routeStops[idx], state.routeStops[idx + 1]];
+                } else if (action === 'inc') {
+                    state.routeStops[idx].nights = Math.min(15, (state.routeStops[idx].nights || 0) + 1);
+                } else if (action === 'dec') {
+                    state.routeStops[idx].nights = Math.max(0, (state.routeStops[idx].nights || 0) - 1);
+                } else if (action === 'remove') {
+                    state.routeStops.splice(idx, 1);
+                }
+                state.cabRouteManualOverride = false;
+                syncRouteTierFromDestinations();
+                updateUI();
+            });
+
+            document.getElementById('routeStopsList').addEventListener('input', (e) => {
+                if (e.target.matches('input[data-route-nights]')) {
+                    const uid = e.target.dataset.routeNights;
+                    const stop = state.routeStops.find(s => s.uid === uid);
+                    if (!stop) return;
+                    stop.nights = Math.max(0, Math.min(15, parseInt(e.target.value, 10) || 0));
+                    state.cabRouteManualOverride = false;
+                    syncRouteTierFromDestinations();
+                    updateUI();
+                }
+            });
+
+            // Metadata
+            document.getElementById('tripIdInput').addEventListener('input', (e) => { state.tripMeta.tripId = e.target.value; saveTripState(state); });
+            document.getElementById('agencyNameInput').addEventListener('input', (e) => { state.tripMeta.agencyName = e.target.value; saveTripState(state); });
+            document.getElementById('tripStartDateInput').addEventListener('input', (e) => { state.tripMeta.startDate = e.target.value; saveTripState(state); });
+            document.getElementById('pickupLocationInput').addEventListener('input', (e) => { state.tripMeta.pickupInfo = e.target.value; saveTripState(state); });
+            document.getElementById('dropLocationInput').addEventListener('input', (e) => { state.tripMeta.dropInfo = e.target.value; saveTripState(state); });
+
+            // Rooms / Extra / Pax
+            document.getElementById('roomsDecBtn').addEventListener('click', () => { state.rooms = Math.max(1, state.rooms - 1); syncDefaultPaxIfNeeded(); updateUI(); });
+            document.getElementById('roomsIncBtn').addEventListener('click', () => { state.rooms = Math.min(30, state.rooms + 1); syncDefaultPaxIfNeeded(); updateUI(); });
+            document.getElementById('roomsInput').addEventListener('input', (e) => { state.rooms = Math.max(1, parseInt(e.target.value, 10) || 1); syncDefaultPaxIfNeeded(); updateUI(); });
+
+            document.getElementById('extraDecBtn').addEventListener('click', () => { state.extraPersons = Math.max(0, state.extraPersons - 1); syncDefaultPaxIfNeeded(); updateUI(); });
+            document.getElementById('extraIncBtn').addEventListener('click', () => { state.extraPersons = Math.min(30, state.extraPersons + 1); syncDefaultPaxIfNeeded(); updateUI(); });
+            document.getElementById('extraPersonsInput').addEventListener('input', (e) => { state.extraPersons = Math.max(0, parseInt(e.target.value, 10) || 0); syncDefaultPaxIfNeeded(); updateUI(); });
+
+            document.getElementById('totalPaxInput').addEventListener('input', (e) => { state.totalPax = Math.max(1, parseInt(e.target.value, 10) || 1); state.paxManuallyOverridden = true; updateUI(); });
+            document.getElementById('syncPaxBtn').addEventListener('click', () => { state.paxManuallyOverridden = false; syncDefaultPaxIfNeeded(); updateUI(); });
+
+            // Rate Mode & Quick Rates
+            document.getElementById('rateModeCityBtn').addEventListener('click', () => { state.useDestinationRates = true; updateUI(); });
+            document.getElementById('rateModeFlatBtn').addEventListener('click', () => { state.useDestinationRates = false; updateUI(); });
+            document.getElementById('hotelBaseRateInput').addEventListener('input', (e) => { state.rates.hotelBase = Math.max(0, Number(e.target.value) || 0); state.useDestinationRates = false; updateUI(); });
+            document.getElementById('houseboatBaseRateInput').addEventListener('input', (e) => { state.rates.houseboatBase = Math.max(0, Number(e.target.value) || 0); state.useDestinationRates = false; updateUI(); });
+            document.getElementById('extraPersonRateInput').addEventListener('input', (e) => { state.rates.extraPerson = Math.max(0, Number(e.target.value) || 0); updateUI(); });
+
+            // Cab Controls
+            document.getElementById('cabModeRouteBtn').addEventListener('click', () => { state.cabMode = 'route'; updateUI(); });
+            document.getElementById('cabModeTotalBtn').addEventListener('click', () => { state.cabMode = 'total'; updateUI(); });
+            document.getElementById('cabModePerDayBtn').addEventListener('click', () => { state.cabMode = 'perDay'; updateUI(); });
+
+            document.getElementById('vehicleSwiftBtn').addEventListener('click', () => { state.cabVehicle = 'swift'; updateUI(); });
+            document.getElementById('vehicleErtigaBtn').addEventListener('click', () => { state.cabVehicle = 'ertiga'; updateUI(); });
+
+            document.getElementById('routeTierCards').addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-route-tier]');
+                if (!btn) return;
+                state.cabRouteTier = Number(btn.dataset.routeTier);
+                state.cabRouteManualOverride = true;
+                updateUI();
+            });
+
+            document.getElementById('cabTotalInput').addEventListener('input', (e) => { state.cabTotalCost = Math.max(0, Number(e.target.value) || 0); updateUI(); });
+            document.getElementById('cabPerDayInput').addEventListener('input', (e) => { state.cabPerDayRate = Math.max(0, Number(e.target.value) || 0); updateUI(); });
+            document.getElementById('vehicleNotesInput').addEventListener('input', (e) => { state.vehicleNotes = e.target.value; updateUI(); });
+
+            // Add-ons & Margin
+            document.getElementById('addonsInput').addEventListener('input', (e) => { state.addonsCost = Math.max(0, Number(e.target.value) || 0); updateUI(); });
+            document.getElementById('marginTypeFixedBtn').addEventListener('click', () => { state.marginType = 'fixed'; updateUI(); });
+            document.getElementById('marginTypePercentBtn').addEventListener('click', () => { state.marginType = 'percent'; updateUI(); });
+            document.getElementById('marginInput').addEventListener('input', (e) => { state.marginValue = Math.max(0, Number(e.target.value) || 0); updateUI(); });
+
+            // Copy & Preview
+            document.getElementById('copyQuoteBtn').addEventListener('click', () => copyTextFallback(generateWhatsAppQuote()));
+            document.getElementById('previewQuoteBtn').addEventListener('click', () => {
+                document.getElementById('quotePreviewText').textContent = generateWhatsAppQuote();
+                const m = document.getElementById('quotePreviewModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            });
+            const closeModal = () => {
+                const m = document.getElementById('quotePreviewModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+            document.getElementById('closePreviewModalBtn').addEventListener('click', closeModal);
+            document.getElementById('closeModalFooterBtn').addEventListener('click', closeModal);
+            document.getElementById('modalCopyBtn').addEventListener('click', () => copyTextFallback(generateWhatsAppQuote()));
+
+            document.getElementById('resetBtnSummary').addEventListener('click', () => {
+                state = getDefaultTripState(pricingConfig);
+                document.getElementById('cabTotalInput').value = 0;
+                document.getElementById('cabPerDayInput').value = state.cabPerDayRate;
+                document.getElementById('vehicleNotesInput').value = '';
+                document.getElementById('addonsInput').value = state.addonsCost;
+                document.getElementById('marginInput').value = state.marginValue;
+                syncRouteTierFromDestinations();
+                updateUI();
+                showToast('Trip reset using saved Price Sheet');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            document.getElementById('cabTotalInput').value = state.cabTotalCost || 0;
+            document.getElementById('cabPerDayInput').value = state.cabPerDayRate || 0;
+            document.getElementById('vehicleNotesInput').value = state.vehicleNotes || '';
+            document.getElementById('addonsInput').value = state.addonsCost || 0;
+            document.getElementById('marginInput').value = state.marginValue || 0;
+            syncRouteTierFromDestinations();
+            bindEvents();
+            updateUI();
+        });
+    </script>
+</body>
+</html>

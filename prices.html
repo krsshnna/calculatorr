@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalQuick — Manual Price &amp; Tariff Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kasavu: {
+                            50: '#FFFDF7',
+                            100: '#FDF7E7',
+                            200: '#F9EBC4',
+                            400: '#E6B84C',
+                            500: '#C5911B',
+                            600: '#9E7010'
+                        },
+                        emerald: {
+                            800: '#0D5C3E',
+                            900: '#0A4830',
+                            950: '#062E1F'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-kasavu-200 selection:text-emerald-950">
+
+    <!-- Top Navigation / Kerala Brand Header -->
+    <header class="no-print bg-emerald-950 text-white kasavu-trim-top kasavu-sub-border sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border border-kasavu-400/60 flex items-center justify-center shadow-inner shrink-0">
+                    <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="26" cy="12" r="5" fill="#E6B84C" fill-opacity="0.9"/>
+                        <path d="M11 26C11.5 20.5 13 15.5 15.5 11.5" stroke="#88E5BE" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C12.5 9.5 9 10.2 7 12.5" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C13.5 8 10.5 7 8 7.8" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C17.8 8.5 21 8.5 23 10.2" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C18.5 11 21 12.8 21.8 15" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15 25.5C17.5 20.5 25.5 20.5 28.5 25.5H15Z" fill="#C5911B"/>
+                        <path d="M18.5 25.5C20 22 24 22 25.5 25.5" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M9 26.5H32L29.5 30H12L9 26.5Z" fill="#E6B84C"/>
+                        <path d="M7 33C11 32 14 34 18 33C22 32 25 34 29 33C31 32.5 32.5 32.8 34 33.2" stroke="#5FD3D7" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-kasavu-50">CalQuick</h1>
+                </div>
+            </a>
+
+            <!-- Multi-Page Navigation Switcher -->
+            <nav class="flex items-center gap-1.5 bg-emerald-900/90 p-1 rounded-xl border border-kasavu-400/35">
+                <a href="index.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-kasavu-100 hover:bg-emerald-800 transition flex items-center gap-1.5">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5 text-kasavu-400"></i>
+                    <span>Calculator</span>
+                </a>
+                <a href="prices.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-kasavu-400 text-emerald-950 shadow-xs transition flex items-center gap-1.5">
+                    <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
+                    <span>Manual Price Sheet</span>
+                </a>
+                <a href="brochure.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-kasavu-100 hover:bg-emerald-800 transition flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-kasavu-400"></i>
+                    <span>PDF Brochure</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-900/90 hover:bg-emerald-800 text-kasavu-100 border border-kasavu-400/35 transition active:scale-95 cursor-pointer">
+                    <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 text-kasavu-400 hidden"></i>
+                    <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-emerald-300"></i>
+                    <span id="themeToggleLabel" class="hidden sm:inline">Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Manual Price Editor Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Page Title & Top Action Bar -->
+        <div class="theme-surface rounded-2xl border p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold theme-gold-badge border mb-2">
+                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                    <span>Master Tariff &amp; Rate Card</span>
+                </div>
+                <h2 class="font-serif font-extrabold text-2xl sm:text-3xl theme-text-primary">Manual Price &amp; Tariff Settings</h2>
+                <p class="text-xs sm:text-sm theme-text-secondary mt-1">
+                    Set or edit every hotel, houseboat, extra-person, cab slab, and default margin rate manually. Saved rates automatically sync across the Calculator and PDF Brochure.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <button type="button" id="exportTariffBtn"
+                    class="px-3.5 py-2.5 rounded-xl theme-stepper-btn border text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Export JSON</span>
+                </button>
+                <label for="importTariffInput"
+                    class="px-3.5 py-2.5 rounded-xl theme-stepper-btn border text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>Import JSON</span>
+                </label>
+                <input type="file" id="importTariffInput" accept=".json,application/json" class="hidden">
+
+                <button type="button" id="resetPricesBtn"
+                    class="px-3.5 py-2.5 rounded-xl border border-rose-500/40 text-rose-600 hover:bg-rose-500/10 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Reset Defaults</span>
+                </button>
+
+                <button type="button" id="saveAllPricesBtn"
+                    class="px-5 py-2.5 rounded-xl theme-primary-btn text-xs sm:text-sm font-extrabold shadow-md flex items-center gap-2 active:scale-95 transition cursor-pointer">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span>Save &amp; Apply All Prices</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT 8 COLS: Destination Rates & Cab Tariff Tables -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- 1. Destination-Wise Hotel & Houseboat Nightly Rates -->
+                <section class="theme-surface rounded-2xl border shadow-sm overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                                <i data-lucide="building-2" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold theme-text-primary text-base">1. Destination-Wise Stay Rates &amp; Default Hotels</h3>
+                                <p class="text-xs theme-text-secondary">Customize nightly base room tariff (₹) &amp; property details per city</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Bulk Hotel Rate Setter -->
+                        <div class="flex items-center gap-1.5">
+                            <input type="number" id="bulkHotelRateInput" value="2400" min="0" step="100"
+                                class="w-24 px-2.5 py-1.5 text-xs font-mono font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            <button type="button" id="applyBulkHotelRateBtn"
+                                class="px-3 py-1.5 rounded-lg theme-gold-badge border text-xs font-bold hover:opacity-90 cursor-pointer">
+                                Set All Hotels
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="theme-surface-elevated border-b theme-border text-[11px] uppercase tracking-wider theme-text-secondary">
+                                    <th class="py-3 px-4 font-bold">Destination</th>
+                                    <th class="py-3 px-3 font-bold">Rate / Night (₹)</th>
+                                    <th class="py-3 px-3 font-bold">Default Hotel / Boat</th>
+                                    <th class="py-3 px-3 font-bold">Category</th>
+                                    <th class="py-3 px-3 font-bold">Room Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="destinationPricesTableBody" class="divide-y theme-border">
+                                <!-- Injected dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2. Cab & Fleet Route Tariff Slabs -->
+                <section class="theme-surface rounded-2xl border shadow-sm overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg theme-gold-badge border flex items-center justify-center">
+                            <i data-lucide="car" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold theme-text-primary text-base">2. Cab Route Tariff Slabs (Swift &amp; Ertiga)</h3>
+                            <p class="text-xs theme-text-secondary">Edit total cab package prices for each Kerala route slab</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div id="cabSlabsContainer" class="space-y-3.5">
+                            <!-- Injected dynamically -->
+                        </div>
+
+                        <div class="pt-3 border-t theme-border grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="defaultCabPerDayInput" class="block text-xs font-bold theme-text-secondary mb-1.5">
+                                    Default Per-Day Cab Rate (₹ / Day)
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold theme-text-muted">₹</span>
+                                    <input type="number" id="defaultCabPerDayInput" min="0" step="100"
+                                        class="w-full pl-7 pr-3 py-2.5 text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="defaultAddonsInput" class="block text-xs font-bold theme-text-secondary mb-1.5">
+                                    Default Sightseeing / Entry Add-ons (₹)
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold theme-text-muted">₹</span>
+                                    <input type="number" id="defaultAddonsInput" min="0" step="100"
+                                        class="w-full pl-7 pr-3 py-2.5 text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT 4 COLS: Occupancy Rates, Default Margin & Live Preview -->
+            <div class="lg:col-span-4 space-y-6">
+
+                <!-- 3. Occupancy, Extra Person & Global Fallback Rates -->
+                <section class="theme-surface rounded-2xl border shadow-sm overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg theme-teal-badge border flex items-center justify-center">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold theme-text-primary text-base">3. Occupancy &amp; Extra Pax Rates</h3>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div>
+                            <label for="globalExtraPersonRateInput" class="block text-xs font-bold theme-text-secondary mb-1.5">
+                                Extra Person / Mattress Rate (₹ / Night)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold theme-text-muted">₹</span>
+                                <input type="number" id="globalExtraPersonRateInput" min="0" step="50"
+                                    class="w-full pl-7 pr-3 py-2.5 text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                            <p class="text-[11px] theme-text-muted mt-1">Applied per extra person per night across hotels &amp; houseboats.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="globalHotelBaseInput" class="block text-xs font-bold theme-text-secondary mb-1.5">
+                                    Flat Hotel Rate (₹)
+                                </label>
+                                <input type="number" id="globalHotelBaseInput" min="0" step="100"
+                                    class="w-full px-3 py-2 text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                            <div>
+                                <label for="globalHouseboatBaseInput" class="block text-xs font-bold theme-text-secondary mb-1.5">
+                                    Flat Houseboat (₹)
+                                </label>
+                                <input type="number" id="globalHouseboatBaseInput" min="0" step="100"
+                                    class="w-full px-3 py-2 text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Default Agent Margin & Agency Branding -->
+                <section class="theme-surface rounded-2xl border shadow-sm overflow-hidden">
+                    <div class="px-5 py-4 theme-surface-elevated border-b flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg theme-accent-badge border flex items-center justify-center">
+                            <i data-lucide="percent" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold theme-text-primary text-base">4. Default Margin &amp; Agency Info</h3>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="defaultMarginValueInput" class="text-xs font-bold theme-text-secondary">Default Agent Margin</label>
+                                <select id="defaultMarginTypeSelect"
+                                    class="px-2 py-1 text-xs font-bold theme-input-alt border rounded-lg">
+                                    <option value="fixed">Fixed (₹)</option>
+                                    <option value="percent">Percent (%)</option>
+                                </select>
+                            </div>
+                            <input type="number" id="defaultMarginValueInput" min="0" step="50"
+                                class="w-full px-3 py-2.5 text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </div>
+
+                        <div>
+                            <label for="defaultAgencyNameInput" class="block text-xs font-bold theme-text-secondary mb-1.5">Agency Name</label>
+                            <input type="text" id="defaultAgencyNameInput"
+                                class="w-full px-3 py-2 text-sm font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </div>
+
+                        <div>
+                            <label for="defaultSupportPhoneInput" class="block text-xs font-bold theme-text-secondary mb-1.5">24x7 Support Number</label>
+                            <input type="text" id="defaultSupportPhoneInput"
+                                class="w-full px-3 py-2 text-sm font-mono font-bold theme-input-alt border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Calculation Preview Card -->
+                <section class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 text-white rounded-2xl p-5 border-2 border-kasavu-400/70 shadow-lg space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-kasavu-400">Live Package Preview</span>
+                        <span id="previewRouteSummary" class="text-[11px] font-mono text-emerald-200">5N / 6D · 2 Pax</span>
+                    </div>
+                    <div class="flex items-baseline justify-between border-t border-emerald-800 pt-3">
+                        <span class="text-xs text-emerald-200">Current Active Trip Total:</span>
+                        <span id="livePreviewGrandTotal" class="font-serif font-extrabold text-2xl text-kasavu-400">₹35,000</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-emerald-100">
+                        <span>Per Person Cost:</span>
+                        <span id="livePreviewPerPerson" class="font-mono font-bold">₹17,500</span>
+                    </div>
+                    <a href="index.html"
+                        class="mt-2 w-full py-2.5 px-4 rounded-xl bg-kasavu-400 hover:bg-kasavu-500 text-emerald-950 font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                        <span>Open Calculator With These Prices</span>
+                    </a>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification"
+        class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+        <div class="bg-emerald-950 text-kasavu-50 px-4 py-3 rounded-xl shadow-xl border border-kasavu-400/45 flex items-center gap-2.5 text-sm font-medium">
+            <div class="w-6 h-6 rounded-full bg-kasavu-400/20 text-kasavu-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toastMessage">All prices saved</span>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        let pricingConfig = loadPricingConfig();
+
+        function renderDestinationRows() {
+            const tbody = document.getElementById('destinationPricesTableBody');
+            const order = ['kochi', 'munnar', 'thekkady', 'alleppey', 'varkala', 'kollam', 'trivandrum'];
+
+            tbody.innerHTML = order.map(key => {
+                const d = pricingConfig.destinations[key];
+                const isBoat = d.type === 'houseboat';
+                return `
+                    <tr>
+                        <td class="py-3 px-4">
+                            <div class="font-bold theme-text-primary">${d.name}</div>
+                            <span class="inline-block mt-0.5 px-2 py-0.5 text-[10px] font-semibold rounded-md border ${isBoat ? 'theme-teal-badge' : 'theme-gold-badge'}">
+                                ${isBoat ? 'Houseboat' : 'Hotel'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3">
+                            <div class="relative w-28">
+                                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold theme-text-muted">₹</span>
+                                <input type="number" data-dest-field="ratePerNight" data-dest-id="${key}"
+                                    value="${d.ratePerNight}" min="0" step="100"
+                                    class="w-full pl-6 pr-2 py-1.5 text-xs sm:text-sm font-mono font-bold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+                        </td>
+                        <td class="py-3 px-3">
+                            <input type="text" data-dest-field="defaultHotel" data-dest-id="${key}"
+                                value="${d.defaultHotel}"
+                                class="w-full min-w-[160px] px-2.5 py-1.5 text-xs font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </td>
+                        <td class="py-3 px-3">
+                            <input type="text" data-dest-field="category" data-dest-id="${key}"
+                                value="${d.category}"
+                                class="w-24 px-2.5 py-1.5 text-xs font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </td>
+                        <td class="py-3 px-3">
+                            <input type="text" data-dest-field="roomType" data-dest-id="${key}"
+                                value="${d.roomType}"
+                                class="w-28 px-2.5 py-1.5 text-xs font-semibold theme-input border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderCabSlabs() {
+            const container = document.getElementById('cabSlabsContainer');
+            container.innerHTML = [1, 2, 3].map(id => {
+                const slab = pricingConfig.cabTiers[id];
+                return `
+                    <div class="p-4 rounded-xl theme-card-item border space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold theme-accent-badge border mr-1.5">Slab ${id}</span>
+                                <input type="text" data-slab-field="title" data-slab-id="${id}" value="${slab.title}"
+                                    class="font-bold text-xs sm:text-sm theme-input border rounded-lg px-2.5 py-1 w-full sm:w-80 mt-1 sm:mt-0">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold theme-text-secondary mb-1">Swift / Sedan Price (₹)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold theme-text-muted">₹</span>
+                                    <input type="number" data-slab-field="swiftPrice" data-slab-id="${id}"
+                                        value="${slab.swiftPrice}" min="0" step="250"
+                                        class="w-full pl-7 pr-3 py-2 text-sm font-mono font-bold theme-input border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold theme-text-secondary mb-1">Ertiga / SUV Price (₹)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold theme-text-muted">₹</span>
+                                    <input type="number" data-slab-field="ertigaPrice" data-slab-id="${id}"
+                                        value="${slab.ertigaPrice}" min="0" step="250"
+                                        class="w-full pl-7 pr-3 py-2 text-sm font-mono font-bold theme-input border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateStaticFields() {
+            document.getElementById('globalExtraPersonRateInput').value = pricingConfig.globalRates.extraPerson;
+            document.getElementById('globalHotelBaseInput').value = pricingConfig.globalRates.hotelBase;
+            document.getElementById('globalHouseboatBaseInput').value = pricingConfig.globalRates.houseboatBase;
+            document.getElementById('defaultCabPerDayInput').value = pricingConfig.defaults.cabPerDayRate;
+            document.getElementById('defaultAddonsInput').value = pricingConfig.defaults.addonsCost;
+            document.getElementById('defaultMarginTypeSelect').value = pricingConfig.defaults.marginType;
+            document.getElementById('defaultMarginValueInput').value = pricingConfig.defaults.marginValue;
+            document.getElementById('defaultAgencyNameInput').value = pricingConfig.defaults.agencyName;
+            document.getElementById('defaultSupportPhoneInput').value = pricingConfig.defaults.supportPhone;
+        }
+
+        function syncAndPreviewLive() {
+            savePricingConfig(pricingConfig);
+            const tripState = loadTripState(pricingConfig);
+            tripState.rates.extraPerson = pricingConfig.globalRates.extraPerson;
+            tripState.rates.hotelBase = pricingConfig.globalRates.hotelBase;
+            tripState.rates.houseboatBase = pricingConfig.globalRates.houseboatBase;
+            tripState.useDestinationRates = true;
+            saveTripState(tripState);
+
+            const calc = calculatePackageTotals(tripState, pricingConfig);
+            document.getElementById('previewRouteSummary').textContent = `${calc.totalNights}N / ${calc.totalDays}D · ${calc.payingPax} Pax`;
+            document.getElementById('livePreviewGrandTotal').textContent = formatINR(calc.grandTotal);
+            document.getElementById('livePreviewPerPerson').textContent = formatINR(calc.perPersonPrice);
+        }
+
+        function bindEvents() {
+            document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+            // Destination table inputs
+            document.getElementById('destinationPricesTableBody').addEventListener('input', (e) => {
+                const field = e.target.dataset.destField;
+                const id = e.target.dataset.destId;
+                if (!field || !id) return;
+                if (field === 'ratePerNight') {
+                    pricingConfig.destinations[id].ratePerNight = Math.max(0, Number(e.target.value) || 0);
+                } else {
+                    pricingConfig.destinations[id][field] = e.target.value;
+                }
+                syncAndPreviewLive();
+            });
+
+            // Bulk hotel rate button
+            document.getElementById('applyBulkHotelRateBtn').addEventListener('click', () => {
+                const rate = Math.max(0, Number(document.getElementById('bulkHotelRateInput').value) || 0);
+                Object.keys(pricingConfig.destinations).forEach(key => {
+                    if (pricingConfig.destinations[key].type === 'hotel') {
+                        pricingConfig.destinations[key].ratePerNight = rate;
+                    }
+                });
+                pricingConfig.globalRates.hotelBase = rate;
+                document.getElementById('globalHotelBaseInput').value = rate;
+                renderDestinationRows();
+                syncAndPreviewLive();
+                showToast(`All hotel rates updated to ${formatINR(rate)}/night`);
+            });
+
+            // Cab slab inputs
+            document.getElementById('cabSlabsContainer').addEventListener('input', (e) => {
+                const field = e.target.dataset.slabField;
+                const id = Number(e.target.dataset.slabId);
+                if (!field || !id) return;
+                if (field === 'title') {
+                    pricingConfig.cabTiers[id].title = e.target.value;
+                } else {
+                    pricingConfig.cabTiers[id][field] = Math.max(0, Number(e.target.value) || 0);
+                }
+                syncAndPreviewLive();
+            });
+
+            // Global & default inputs
+            document.getElementById('globalExtraPersonRateInput').addEventListener('input', (e) => {
+                pricingConfig.globalRates.extraPerson = Math.max(0, Number(e.target.value) || 0);
+                syncAndPreviewLive();
+            });
+            document.getElementById('globalHotelBaseInput').addEventListener('input', (e) => {
+                pricingConfig.globalRates.hotelBase = Math.max(0, Number(e.target.value) || 0);
+                syncAndPreviewLive();
+            });
+            document.getElementById('globalHouseboatBaseInput').addEventListener('input', (e) => {
+                pricingConfig.globalRates.houseboatBase = Math.max(0, Number(e.target.value) || 0);
+                pricingConfig.destinations.alleppey.ratePerNight = pricingConfig.globalRates.houseboatBase;
+                renderDestinationRows();
+                syncAndPreviewLive();
+            });
+            document.getElementById('defaultCabPerDayInput').addEventListener('input', (e) => {
+                pricingConfig.defaults.cabPerDayRate = Math.max(0, Number(e.target.value) || 0);
+                syncAndPreviewLive();
+            });
+            document.getElementById('defaultAddonsInput').addEventListener('input', (e) => {
+                pricingConfig.defaults.addonsCost = Math.max(0, Number(e.target.value) || 0);
+                syncAndPreviewLive();
+            });
+            document.getElementById('defaultMarginTypeSelect').addEventListener('change', (e) => {
+                pricingConfig.defaults.marginType = e.target.value;
+                syncAndPreviewLive();
+            });
+            document.getElementById('defaultMarginValueInput').addEventListener('input', (e) => {
+                pricingConfig.defaults.marginValue = Math.max(0, Number(e.target.value) || 0);
+                syncAndPreviewLive();
+            });
+            document.getElementById('defaultAgencyNameInput').addEventListener('input', (e) => {
+                pricingConfig.defaults.agencyName = e.target.value;
+                const st = loadTripState(pricingConfig);
+                st.tripMeta.agencyName = e.target.value;
+                saveTripState(st);
+                syncAndPreviewLive();
+            });
+            document.getElementById('defaultSupportPhoneInput').addEventListener('input', (e) => {
+                pricingConfig.defaults.supportPhone = e.target.value;
+                syncAndPreviewLive();
+            });
+
+            // Save button
+            document.getElementById('saveAllPricesBtn').addEventListener('click', () => {
+                syncAndPreviewLive();
+                showToast('All manual prices saved & synced with Calculator');
+            });
+
+            // Reset button
+            document.getElementById('resetPricesBtn').addEventListener('click', () => {
+                pricingConfig = getDefaultPricingConfig();
+                renderDestinationRows();
+                renderCabSlabs();
+                populateStaticFields();
+                syncAndPreviewLive();
+                showToast('Prices reset to default tariff sheet');
+            });
+
+            // Export JSON
+            document.getElementById('exportTariffBtn').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(pricingConfig, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'calquick-tariff-sheet.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Tariff JSON downloaded');
+            });
+
+            // Import JSON
+            document.getElementById('importTariffInput').addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const imported = JSON.parse(ev.target.result);
+                        savePricingConfig(imported);
+                        pricingConfig = loadPricingConfig();
+                        renderDestinationRows();
+                        renderCabSlabs();
+                        populateStaticFields();
+                        syncAndPreviewLive();
+                        showToast('Tariff JSON imported & applied');
+                    } catch (err) {
+                        showToast('Invalid JSON file');
+                    }
+                };
+                reader.readAsText(file);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderDestinationRows();
+            renderCabSlabs();
+            populateStaticFields();
+            bindEvents();
+            syncAndPreviewLive();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalQuick — Editable PDF Brochure &amp; Print</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kasavu: {
+                            50: '#FFFDF7',
+                            100: '#FDF7E7',
+                            200: '#F9EBC4',
+                            400: '#E6B84C',
+                            500: '#C5911B',
+                            600: '#9E7010'
+                        },
+                        emerald: {
+                            800: '#0D5C3E',
+                            900: '#0A4830',
+                            950: '#062E1F'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="shared.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-kasavu-200 selection:text-emerald-950">
+
+    <!-- Top Navigation / Kerala Brand Header -->
+    <header class="no-print bg-emerald-950 text-white kasavu-trim-top kasavu-sub-border sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 border border-kasavu-400/60 flex items-center justify-center shadow-inner shrink-0">
+                    <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="26" cy="12" r="5" fill="#E6B84C" fill-opacity="0.9"/>
+                        <path d="M11 26C11.5 20.5 13 15.5 15.5 11.5" stroke="#88E5BE" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C12.5 9.5 9 10.2 7 12.5" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C13.5 8 10.5 7 8 7.8" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C17.8 8.5 21 8.5 23 10.2" stroke="#4AD29B" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15.5 11.5C18.5 11 21 12.8 21.8 15" stroke="#88E5BE" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M15 25.5C17.5 20.5 25.5 20.5 28.5 25.5H15Z" fill="#C5911B"/>
+                        <path d="M18.5 25.5C20 22 24 22 25.5 25.5" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M9 26.5H32L29.5 30H12L9 26.5Z" fill="#E6B84C"/>
+                        <path d="M7 33C11 32 14 34 18 33C22 32 25 34 29 33C31 32.5 32.5 32.8 34 33.2" stroke="#5FD3D7" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-kasavu-50">CalQuick</h1>
+                </div>
+            </a>
+
+            <!-- Multi-Page Navigation Switcher -->
+            <nav class="flex items-center gap-1.5 bg-emerald-900/90 p-1 rounded-xl border border-kasavu-400/35">
+                <a href="index.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-kasavu-100 hover:bg-emerald-800 transition flex items-center gap-1.5">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5 text-kasavu-400"></i>
+                    <span>Calculator</span>
+                </a>
+                <a href="prices.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-kasavu-100 hover:bg-emerald-800 transition flex items-center gap-1.5">
+                    <i data-lucide="indian-rupee" class="w-3.5 h-3.5 text-kasavu-400"></i>
+                    <span>Manual Price Sheet</span>
+                </a>
+                <a href="brochure.html"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-kasavu-400 text-emerald-950 shadow-xs transition flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                    <span>PDF Brochure</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-900/90 hover:bg-emerald-800 text-kasavu-100 border border-kasavu-400/35 transition active:scale-95 cursor-pointer">
+                    <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 text-kasavu-400 hidden"></i>
+                    <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-emerald-300"></i>
+                    <span id="themeToggleLabel" class="hidden sm:inline">Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- INLINE-EDITABLE A4 PDF BROCHURE VIEW -->
+    <section id="pdfViewSection" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+        <!-- PDF Editor Toolbar -->
+        <div class="no-print mb-6 p-4 rounded-2xl theme-surface border shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="index.html"
+                    class="px-3.5 py-2 rounded-xl theme-stepper-btn border text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Calculator</span>
+                </a>
+                <div>
+                    <h2 class="font-serif font-bold text-base sm:text-lg theme-text-primary">Editable A4 PDF Brochure</h2>
+                    <p class="text-xs theme-text-secondary">Click any text, hotel row, price, or image inside the pages to edit directly</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="regenerateItineraryBtn"
+                    class="px-3.5 py-2 rounded-xl theme-gold-badge border text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:opacity-90 cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <span>Sync From Route &amp; Prices</span>
+                </button>
+                <button type="button" id="printBrochureBtn"
+                    class="px-4 py-2 rounded-xl theme-primary-btn text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Print / Save as PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <input type="file" id="brochureImagePicker" accept="image/*" class="hidden">
+
+        <div id="pdfPagesContainer">
+            <!-- PAGE 1: Cover Banner + Trip Header + Hotel Summary Table + Package Cost -->
+            <div class="pdf-sheet rounded-xl">
+                <div class="relative w-full h-72 sm:h-80 bg-emerald-950 overflow-hidden group">
+                    <img id="pdfCoverImgEl" src="" alt="Kerala Cover" class="hidden w-full h-full object-cover">
+                    <svg id="pdfCoverSvgEl" viewBox="0 0 900 360" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#F6F3D4"/>
+                                <stop offset="50%" stop-color="#C8D68F"/>
+                                <stop offset="100%" stop-color="#769E3B"/>
+                            </linearGradient>
+                            <linearGradient id="hillGrad1" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#9AC632"/>
+                                <stop offset="100%" stop-color="#28581E"/>
+                            </linearGradient>
+                            <linearGradient id="hillGrad2" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#77AC2B"/>
+                                <stop offset="100%" stop-color="#193F14"/>
+                            </linearGradient>
+                            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#B9C598"/>
+                                <stop offset="100%" stop-color="#697C52"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="900" height="360" fill="url(#skyGrad)"/>
+                        <rect x="0" y="195" width="160" height="55" fill="#7D968A"/>
+                        <path d="M0 215 Q60 210 130 218" stroke="#F8F5DF" stroke-width="2" fill="none"/>
+                        <path d="M420 220 Q530 20 680 10 L900 40 L900 220 Z" fill="url(#hillGrad1)"/>
+                        <path d="M230 225 Q335 75 415 155 Q500 85 620 225 Z" fill="url(#hillGrad2)"/>
+                        <path d="M455 150 L545 150 L565 220 L435 220 Z" fill="#1E3622"/>
+                        <path d="M472 152 Q468 185 458 218 L486 218 Q488 185 486 152 Z" fill="#F9FBF7" opacity="0.92"/>
+                        <path d="M515 152 Q518 185 526 218 L544 218 Q536 185 530 152 Z" fill="#F9FBF7" opacity="0.9"/>
+                        <ellipse cx="500" cy="218" rx="68" ry="8" fill="#FFFFFF" opacity="0.65"/>
+                        <g fill="#7A4928" transform="translate(720, 178)">
+                            <ellipse cx="22" cy="18" rx="16" ry="11"/>
+                            <circle cx="8" cy="14" r="7"/>
+                            <path d="M2 16 Q-2 26 3 30" stroke="#7A4928" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <rect x="12" y="25" width="4" height="12"/><rect x="28" y="25" width="4" height="12"/>
+                            <ellipse cx="62" cy="21" rx="13" ry="9"/>
+                            <circle cx="51" cy="18" r="5.5"/>
+                            <rect x="54" y="27" width="3.5" height="10"/><rect x="67" y="27" width="3.5" height="10"/>
+                            <ellipse cx="105" cy="15" rx="18" ry="12"/>
+                            <circle cx="90" cy="11" r="7.5"/>
+                            <path d="M84 14 Q80 24 85 28" stroke="#7A4928" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <rect x="94" y="23" width="4.5" height="13"/><rect x="112" y="23" width="4.5" height="13"/>
+                        </g>
+                        <rect x="0" y="220" width="900" height="140" fill="url(#waterGrad)"/>
+                        <g stroke="#343D29" stroke-width="3">
+                            <line x1="600" y1="228" x2="600" y2="255"/>
+                            <line x1="628" y1="222" x2="628" y2="262"/>
+                            <line x1="665" y1="230" x2="665" y2="258"/>
+                            <line x1="705" y1="235" x2="705" y2="264"/>
+                        </g>
+                        <g transform="translate(565, 240)">
+                            <path d="M35 55 C55 15, 210 15, 255 55 Z" fill="#D4AA32" stroke="#785312" stroke-width="2"/>
+                            <path d="M70 55 C85 24, 185 24, 215 55" fill="none" stroke="#9A6E18" stroke-width="2"/>
+                            <rect x="175" y="34" width="14" height="18" rx="6" fill="#462C0D"/>
+                            <rect x="202" y="34" width="14" height="18" rx="6" fill="#462C0D"/>
+                            <path d="M0 44 Q12 62 32 56 L325 56 L335 76 L28 76 Q8 74 0 44 Z" fill="#1C140D"/>
+                            <path d="M32 54 L325 54" stroke="#E6B84C" stroke-width="3"/>
+                        </g>
+                        <path d="M310 305 Q580 342 900 336 L900 360 L310 360 Z" fill="#0D5C3E"/>
+                        <path d="M310 300 Q580 337 900 331 L900 337 Q580 343 310 306 Z" fill="#E6B84C"/>
+                        <g transform="translate(45, 16)">
+                            <circle cx="155" cy="95" r="82" fill="#9E1B1B" stroke="#E6B84C" stroke-width="5"/>
+                            <circle cx="155" cy="95" r="70" fill="#1A5D38" stroke="#F7E39C" stroke-width="3" stroke-dasharray="6 4"/>
+                            <circle cx="155" cy="95" r="56" fill="#C62828" stroke="#E6B84C" stroke-width="3"/>
+                            <path d="M125 95 L155 24 L185 95 Z" fill="#E6B84C" stroke="#7A1212" stroke-width="2"/>
+                            <path d="M135 95 L155 44 L175 95 Z" fill="#1E7B46"/>
+                            <path d="M108 125 Q155 174 202 125 Q194 156 155 162 Q116 156 108 125 Z" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+                            <ellipse cx="155" cy="116" rx="30" ry="34" fill="#46B842" stroke="#165B23" stroke-width="2"/>
+                            <path d="M124 94 Q155 86 186 94 L183 102 Q155 95 127 102 Z" fill="#E6B84C"/>
+                            <ellipse cx="143" cy="110" rx="7" ry="4" fill="#FFFFFF"/><circle cx="143" cy="110" r="2.5" fill="#111"/>
+                            <ellipse cx="167" cy="110" rx="7" ry="4" fill="#FFFFFF"/><circle cx="167" cy="110" r="2.5" fill="#111"/>
+                            <path d="M155 97 L152 106 L158 106 Z" fill="#DC2626"/>
+                            <path d="M142 130 Q155 140 168 130 Q155 135 142 130 Z" fill="#DC2626"/>
+                            <path d="M25 344 Q45 270 155 268 Q265 270 295 344 Z" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="2"/>
+                            <path d="M55 344 Q80 285 155 282 Q230 285 265 344" fill="none" stroke="#DC2626" stroke-width="4"/>
+                            <path d="M95 154 L215 154 L235 275 L75 275 Z" fill="#C81E1E"/>
+                            <path d="M124 154 L186 154 L178 255 L132 255 Z" fill="#E6B84C" opacity="0.9"/>
+                            <rect x="112" y="154" width="14" height="185" fill="#FFFFFF"/>
+                            <rect x="184" y="154" width="14" height="185" fill="#FFFFFF"/>
+                            <path d="M210 175 L278 212 L315 172" stroke="#C81E1E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path d="M312 174 L328 152 L338 168 L322 186 Z" fill="#E5A97C"/>
+                            <path d="M95 182 L145 225 L198 205" stroke="#C81E1E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <ellipse cx="204" cy="204" rx="14" ry="8" fill="#E5A97C"/>
+                        </g>
+                    </svg>
+                    <button type="button" data-change-img="cover"
+                        class="no-print absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-emerald-950/85 hover:bg-emerald-900 text-kasavu-100 border border-kasavu-400/50 text-xs font-semibold flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition cursor-pointer">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5 text-kasavu-400"></i>
+                        <span>Change Cover Image</span>
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-emerald-800 pb-5">
+                        <div>
+                            <div class="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                                Trip Id: <span id="pdfTripIdText" contenteditable="true" class="pdf-editable text-emerald-900 font-extrabold px-1">212603</span>
+                            </div>
+                            <h2 id="pdfAgencyTitle" contenteditable="true"
+                                class="pdf-editable font-serif font-extrabold text-2xl sm:text-3xl text-emerald-900 tracking-wide mt-1">
+                                SPTL INDIA HOLIDAYS
+                            </h2>
+                            <div id="pdfPackageHeadline" contenteditable="true"
+                                class="pdf-editable font-display font-extrabold text-lg sm:text-xl text-amber-700 mt-1">
+                                5 NIGHT 6 DAYS PACKAGE
+                            </div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 text-right space-y-1">
+                            <div class="text-xs font-bold text-emerald-900">
+                                Duration: <span id="pdfDurationText" contenteditable="true" class="pdf-editable font-mono">6 Days / 5 Night</span>
+                            </div>
+                            <div class="text-xs font-bold text-emerald-900">
+                                Total person: <span id="pdfGuestsText" contenteditable="true" class="pdf-editable font-mono">2 adult</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HOTEL Summary Table -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-700 block">HOTEL</span>
+                                <h3 class="font-serif font-bold text-xl text-emerald-950">Kerala Tour Details</h3>
+                            </div>
+                            <button type="button" id="addPdfHotelRowBtn"
+                                class="no-print px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Add Hotel Row</span>
+                            </button>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-emerald-800/30">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-emerald-900 text-kasavu-50 uppercase text-[11px] tracking-wider">
+                                        <th class="py-3 px-3.5 font-bold">Hotel Name</th>
+                                        <th class="py-3 px-3.5 font-bold">Location</th>
+                                        <th class="py-3 px-3.5 font-bold">Category</th>
+                                        <th class="py-3 px-3.5 font-bold">Room Type</th>
+                                        <th class="no-print py-3 px-2 w-10"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pdfHotelTableBody" class="divide-y divide-emerald-900/15 bg-white"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Package Cost Highlight Banner -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white border-2 border-kasavu-400 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-kasavu-400 block">Package Cost</span>
+                            <span class="text-xs text-emerald-200">(Total Price INR)</span>
+                        </div>
+                        <div class="text-right">
+                            <div id="pdfGrandTotalText" contenteditable="true"
+                                class="pdf-editable font-serif font-extrabold text-3xl sm:text-4xl text-kasavu-400">
+                                ₹35,000 Only
+                            </div>
+                            <div id="pdfPerPersonSubtext" contenteditable="true"
+                                class="pdf-editable text-xs text-emerald-100 font-mono mt-0.5">
+                                (₹17,500 Per Person)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DYNAMIC DAY-BY-DAY ITINERARY PAGES -->
+            <div id="pdfDayPagesContainer"></div>
+
+            <!-- FINAL PAGE: Inclusions, Exclusions, Terms & Conditions, Payment Policy & 24x7 Support -->
+            <div class="pdf-sheet rounded-xl">
+                <div class="kasavu-trim-top"></div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                            <h3 class="font-serif font-bold text-lg text-emerald-900 border-b border-emerald-200 pb-2 mb-3 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-700"></span>
+                                Inclusions
+                            </h3>
+                            <ul id="pdfInclusionsList" contenteditable="true"
+                                class="pdf-editable space-y-1.5 text-xs text-slate-800 leading-relaxed list-disc pl-4">
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                            <h3 class="font-serif font-bold text-lg text-amber-900 border-b border-amber-200 pb-2 mb-3 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                                Exclusions
+                            </h3>
+                            <ul id="pdfExclusionsList" contenteditable="true"
+                                class="pdf-editable space-y-1.5 text-xs text-slate-800 leading-relaxed list-disc pl-4">
+                                <li>Anything not mentioned in Inclusions</li>
+                                <li>Any expenses for optional activities, entry tickets &amp; shikara/boating rides</li>
+                                <li>Any expenses arising out of unforeseen circumstances like flight delay / cancellation / hike in fare, strike or natural calamities</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-700">
+                        <h3 class="font-serif font-bold text-base text-emerald-950">Terms &amp; Conditions</h3>
+                        <div id="pdfTermsContent" contenteditable="true" class="pdf-editable space-y-1 leading-relaxed">
+                            <p><strong>Travel Validity:</strong> <span id="pdfValiditySpan">The deal is valid for travel till 12 Dec 2026.</span></p>
+                            <p><strong>High Season:</strong> Prices can fluctuate during peak season dates.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-emerald-950/5 border border-emerald-900/20 space-y-2 text-xs text-slate-800">
+                        <h3 class="font-serif font-bold text-base text-emerald-900">Booking &amp; Payment Policy</h3>
+                        <div id="pdfPaymentPolicyContent" contenteditable="true" class="pdf-editable space-y-1.5 leading-relaxed">
+                            <p><strong>Booking Advance:</strong> A minimum of 18% of the total package cost is required at the time of booking to secure your reservation.</p>
+                            <p><strong>First Day / Arrival Payment:</strong> Upon reaching the hotel on your first day/night, 50% of the total package cost is payable.</p>
+                            <p><strong>Next Day Payment:</strong> On the following day (the next day after arrival), the remaining 25% of the total package cost is payable.</p>
+                            <p><strong>Direct Hotel Payment Option:</strong> For your convenience, a dedicated payment scanner/QR code can be provided upon request, allowing you to make payments directly to the hotel if preferred.</p>
+                            <p><strong>Booking Confirmation Guarantee:</strong> Upon receipt of your package advance payment, an official hotel booking slip/voucher will be shared with you within 4 hours.</p>
+                            <p class="text-amber-800 font-semibold"><strong>Remarks:</strong> This is a Limited-Time Deal.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-2xl bg-emerald-950 text-white p-5 border-2 border-kasavu-400/60 overflow-hidden group">
+                        <img id="pdfFooterImgEl" src="" alt="Customer Service Banner" class="hidden w-full max-h-44 object-contain mx-auto">
+                        <div id="pdfFooterBadgeBlock" class="space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-800 pb-4">
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-kasavu-400 font-bold block">Highlights · Customer Service 24x7</span>
+                                    <div id="pdfSupportPhone" contenteditable="true"
+                                        class="pdf-editable font-mono font-extrabold text-2xl sm:text-3xl text-white mt-0.5">
+                                        9266851237
+                                    </div>
+                                </div>
+                                <div class="px-4 py-2 rounded-xl bg-kasavu-400 text-emerald-950 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+                                    Why Book With Us?
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-center text-[11px] font-bold">
+                                <div class="p-2.5 rounded-xl bg-emerald-900/80 border border-kasavu-400/30 text-kasavu-100">24*7 Support</div>
+                                <div class="p-2.5 rounded-xl bg-emerald-900/80 border border-kasavu-400/30 text-kasavu-100">Best Price</div>
+                                <div class="p-2.5 rounded-xl bg-emerald-900/80 border border-kasavu-400/30 text-kasavu-100">Customize Packages</div>
+                                <div class="p-2.5 rounded-xl bg-emerald-900/80 border border-kasavu-400/30 text-kasavu-100">Pay in Installment</div>
+                                <div class="p-2.5 rounded-xl bg-emerald-900/80 border border-kasavu-400/30 text-kasavu-100">Expert Guidance</div>
+                                <div class="p-2.5 rounded-xl bg-emerald-900/80 border border-kasavu-400/30 text-kasavu-100">Safe &amp; Secure · No Hidden Charges</div>
+                            </div>
+                        </div>
+                        <button type="button" data-change-img="footer"
+                            class="no-print absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-emerald-900/90 hover:bg-emerald-800 text-kasavu-100 border border-kasavu-400/40 text-[11px] font-semibold flex items-center gap-1 opacity-80 group-hover:opacity-100 transition cursor-pointer">
+                            <i data-lucide="image-plus" class="w-3 h-3 text-kasavu-400"></i>
+                            <span>Replace Banner</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification"
+        class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+        <div class="bg-emerald-950 text-kasavu-50 px-4 py-3 rounded-xl shadow-xl border border-kasavu-400/45 flex items-center gap-2.5 text-sm font-medium">
+            <div class="w-6 h-6 rounded-full bg-kasavu-400/20 text-kasavu-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toastMessage">PDF brochure synced</span>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        let pricingConfig = loadPricingConfig();
+        let state = loadTripState(pricingConfig);
+
+        function formatDayDateBadge(startDateStr, dayOffset) {
+            if (!startDateStr) return '';
+            const parts = startDateStr.split('-').map(Number);
+            if (parts.length !== 3) return '';
+            const dt = new Date(parts[0], parts[1] - 1, parts[2] + dayOffset);
+            const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+            return `${String(dt.getDate()).padStart(2, '0')} ${months[dt.getMonth()]}`;
+        }
+
+        function buildTransferLegDetails(fromId, toId) {
+            const toDest = pricingConfig.destinations[toId];
+            if (!fromId) {
+                if (toId === 'varkala') {
+                    return {
+                        title: `ARRIVAL COCHIN, JATAYU AND VARKALA`,
+                        desc: `Arrive Cochin where our representative will receive you at ${state.tripMeta.pickupInfo} and escort you towards Jatayu Earth's Center and Varkala. En route, visit Jatayu Earth's Center and explore the scenic beauty and attractions. Later, proceed to Varkala and check in at the hotel. Enjoy the coastal scenery and Varkala cliff. Overnight stay is arranged at Varkala.`
+                    };
+                }
+                if (toId === 'munnar') {
+                    return {
+                        title: `ARRIVAL COCHIN TO MUNNAR | 130 KM · 04 HRS`,
+                        desc: `Our representative will receive you at ${state.tripMeta.pickupInfo} and drive towards the misty tea hills of Munnar. En route visit Cheeyappara Waterfalls, Valara Waterfalls, and lush spice plantations. Check in at your Munnar resort and relax. Overnight stay at Munnar.`
+                    };
+                }
+                if (toId === 'alleppey') {
+                    return {
+                        title: `ARRIVAL COCHIN TO ALLEPPEY HOUSEBOAT`,
+                        desc: `Receive at ${state.tripMeta.pickupInfo} and transfer to Alleppey backwaters. Board your private Kettuvallam houseboat at 12:00 PM with welcome drink, traditional Kerala lunch, evening tea/snacks, and dinner on board while cruising through scenic palm-fringed canals. Overnight stay on houseboat.`
+                    };
+                }
+                return {
+                    title: `ARRIVAL COCHIN TO ${toDest.name.toUpperCase()}`,
+                    desc: `Our representative will receive you at ${state.tripMeta.pickupInfo} and escort you comfortably to ${toDest.name}. Check in at your ${toDest.type === 'houseboat' ? 'houseboat' : 'hotel'} and spend the evening exploring local sights. Overnight stay at ${toDest.name}.`
+                };
+            }
+
+            const fromDest = pricingConfig.destinations[fromId];
+            const pairKey = `${fromId}->${toId}`;
+            const knownLegs = {
+                'varkala->alleppey': {
+                    title: `VARKALA AND TRANSFER TO ALLEPPEY`,
+                    desc: `After breakfast at Varkala, proceed to Alleppey. Check in to your ${toDest.type === 'houseboat' ? 'private houseboat' : 'hotel'} and get ready to explore the backwater beauty of Alleppey. Visit Alappuzha Beach, Coir Museum, Krishnappa Temple, Vijay Beach Park, or enjoy a Shikara boat ride. Overnight stay in Alleppey.`
+                },
+                'alleppey->thekkady': {
+                    title: `ALLEPPEY TO THEKKADY | 140 KM · 04 HRS`,
+                    desc: `Once you have had breakfast, we will drive you from Alleppey to the wildlife hills of Thekkady. After check-in and lunch, enjoy a scenic boat ride on Periyar Lake inside Periyar Tiger Reserve, spice plantation visit, or Kathakali & Kalaripayattu show. Overnight stay at Thekkady.`
+                },
+                'thekkady->munnar': {
+                    title: `THEKKADY TO MUNNAR | 120 KM · 04 HRS`,
+                    desc: `After breakfast, drive from Thekkady to Munnar through winding cardamom and tea estates. En route visit Lockhart Tea Factory, Lockhart Gap View, and Anayirangal Dam. Check in at your Munnar hotel and enjoy the cool mountain breeze. Overnight stay at Munnar.`
+                },
+                'munnar->thekkady': {
+                    title: `MUNNAR TO THEKKADY | 100 KM · 03 HRS`,
+                    desc: `After breakfast, check out from Munnar and proceed to Thekkady. En route enjoy scenic viewpoints and spice gardens. Check in at Thekkady and proceed for Periyar Lake boating and evening cultural shows. Overnight stay at Thekkady.`
+                },
+                'thekkady->alleppey': {
+                    title: `THEKKADY TO ALLEPPEY HOUSEBOAT | 140 KM · 04 HRS`,
+                    desc: `After breakfast, drive down from the hills of Thekkady to the backwaters of Alleppey. Check in to your private houseboat / resort and cruise past paddy fields, village canals, and coconut groves. Overnight stay at Alleppey.`
+                },
+                'alleppey->varkala': {
+                    title: `ALLEPPEY TO VARKALA CLIFF & BEACH | 115 KM · 03 HRS`,
+                    desc: `After morning breakfast, check out from Alleppey and proceed south to Varkala. Check in at your beach resort and spend the afternoon relaxing along Varkala Cliff and Papanasam Beach. Overnight stay at Varkala.`
+                }
+            };
+
+            if (knownLegs[pairKey]) return knownLegs[pairKey];
+
+            return {
+                title: `${fromDest.name.toUpperCase()} TO ${toDest.name.toUpperCase()}`,
+                desc: `After breakfast at ${fromDest.name}, check out and transfer comfortably to ${toDest.name}. Upon arrival, check in at your ${toDest.type === 'houseboat' ? 'private houseboat' : 'hotel'} and explore the local attractions and scenic beauty. Overnight stay at ${toDest.name}.`
+            };
+        }
+
+        function buildDynamicDayPlans() {
+            const activeStops = state.routeStops.filter(s => s.nights > 0);
+            if (!activeStops.length) return [];
+
+            const days = [];
+            let dayCounter = 1;
+            let prevDestId = null;
+
+            activeStops.forEach((stop) => {
+                const itin = DESTINATION_ITINERARY_INFO[stop.destId];
+                for (let nightIdx = 0; nightIdx < stop.nights; nightIdx++) {
+                    const dateStr = formatDayDateBadge(state.tripMeta.startDate, dayCounter - 1);
+                    if (nightIdx === 0) {
+                        const leg = buildTransferLegDetails(prevDestId, stop.destId);
+                        days.push({
+                            dayNum: dayCounter,
+                            dateBadge: dateStr,
+                            tag: dayCounter === 1 ? `ARRIVAL · ${state.tripMeta.pickupInfo}` : `TRANSFER · ${itin.name.toUpperCase()}`,
+                            title: leg.title,
+                            desc: leg.desc,
+                            attractions: itin.attractions || []
+                        });
+                    } else {
+                        days.push({
+                            dayNum: dayCounter,
+                            dateBadge: dateStr,
+                            tag: `FULL DAY · ${itin.name.toUpperCase()}`,
+                            title: itin.fullDayTitle,
+                            desc: itin.fullDayDesc,
+                            attractions: itin.attractions || []
+                        });
+                    }
+                    dayCounter++;
+                }
+                prevDestId = stop.destId;
+            });
+
+            const lastDest = pricingConfig.destinations[prevDestId];
+            const departDateStr = formatDayDateBadge(state.tripMeta.startDate, dayCounter - 1);
+            const enrouteText = prevDestId === 'munnar'
+                ? 'En route visit Cheeyappara Waterfalls, Valara Waterfalls, Fort Kochi Beach, St. Francis Church, Marine Drive, and Lulu Mall Cochin.'
+                : 'En route enjoy scenic sightseeing and local shopping before reaching the terminal.';
+
+            days.push({
+                dayNum: dayCounter,
+                dateBadge: departDateStr,
+                tag: `DEPARTURE · ${state.tripMeta.dropInfo}`,
+                title: `${lastDest.name.toUpperCase()} TO COCHIN | SIGHTSEEING & DEPARTURE`,
+                desc: `After breakfast, pack your bags with sweet memories of Kerala and drive towards ${state.tripMeta.dropInfo}. ${enrouteText} Proceed on time to board your flight/train. Tour ends with sweet memories.`,
+                attractions: []
+            });
+
+            return days;
+        }
+
+        function renderPdfDayPages() {
+            const container = document.getElementById('pdfDayPagesContainer');
+            const dayPlans = buildDynamicDayPlans();
+            if (!dayPlans.length) {
+                container.innerHTML = '';
+                return;
+            }
+
+            const pages = [];
+            for (let i = 0; i < dayPlans.length; i += 2) {
+                pages.push(dayPlans.slice(i, i + 2));
+            }
+
+            container.innerHTML = pages.map((pageDays) => {
+                const daysHtml = pageDays.map(d => {
+                    const customDayImg = state.customImages.days[d.dayNum];
+                    const attractionsHtml = d.attractions.length > 0 ? `
+                        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${d.attractions.map((att, aIdx) => `
+                                <div class="p-2.5 rounded-lg bg-emerald-50/75 border border-emerald-200/80 text-[11px]">
+                                    <div contenteditable="true" class="pdf-editable font-bold text-emerald-950">${aIdx + 1}. ${att.name}</div>
+                                    <div contenteditable="true" class="pdf-editable text-slate-600 mt-0.5">Timings: ${att.timing}</div>
+                                    <div contenteditable="true" class="pdf-editable text-amber-800 font-semibold">Entry Fee: ${att.fee} · ${att.duration}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '';
+
+                    return `
+                        <div class="p-5 rounded-2xl border border-emerald-900/20 bg-white space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-900/15 pb-2">
+                                <div class="flex items-center gap-2">
+                                    <span contenteditable="true"
+                                        class="pdf-editable px-3 py-1 rounded-lg bg-emerald-900 text-kasavu-50 font-mono font-bold text-xs">
+                                        Day ${d.dayNum} ${d.dateBadge ? `(${d.dateBadge})` : ''}
+                                    </span>
+                                    <span contenteditable="true"
+                                        class="pdf-editable text-xs font-bold text-amber-800 uppercase tracking-wide">
+                                        ${d.tag}
+                                    </span>
+                                </div>
+                                <button type="button" data-change-img="day-${d.dayNum}"
+                                    class="no-print px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-[11px] font-semibold flex items-center gap-1 cursor-pointer">
+                                    <i data-lucide="image-plus" class="w-3 h-3"></i>
+                                    <span>${customDayImg ? 'Change Photo' : 'Add Day Photo'}</span>
+                                </button>
+                            </div>
+
+                            <h3 contenteditable="true"
+                                class="pdf-editable font-serif font-bold text-base sm:text-lg text-emerald-950">
+                                ${d.title}
+                            </h3>
+
+                            ${customDayImg ? `
+                                <div class="my-2 rounded-xl overflow-hidden border border-emerald-200 max-h-48">
+                                    <img src="${customDayImg}" alt="Day ${d.dayNum}" class="w-full h-48 object-cover">
+                                </div>
+                            ` : ''}
+
+                            <p contenteditable="true"
+                                class="pdf-editable text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                                ${d.desc}
+                            </p>
+
+                            ${attractionsHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="pdf-sheet rounded-xl">
+                        <div class="kasavu-trim-top"></div>
+                        <div class="p-6 sm:p-8 space-y-5">
+                            ${daysHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function syncBrochure() {
+            pricingConfig = loadPricingConfig();
+            state = loadTripState(pricingConfig);
+            const calc = calculatePackageTotals(state, pricingConfig);
+
+            document.getElementById('pdfTripIdText').textContent = state.tripMeta.tripId || '212603';
+            document.getElementById('pdfAgencyTitle').textContent = state.tripMeta.agencyName || pricingConfig.defaults.agencyName;
+            document.getElementById('pdfPackageHeadline').textContent = `${calc.totalNights} NIGHT ${calc.totalDays} DAYS PACKAGE`;
+            document.getElementById('pdfDurationText').textContent = `${calc.totalDays} Days / ${calc.totalNights} Night`;
+            document.getElementById('pdfGuestsText').textContent = `${calc.payingPax} adult`;
+            document.getElementById('pdfSupportPhone').textContent = pricingConfig.defaults.supportPhone || '9266851237';
+
+            document.getElementById('pdfGrandTotalText').textContent = `${formatINR(calc.grandTotal)} Only`;
+            document.getElementById('pdfPerPersonSubtext').textContent = `(${formatINR(calc.perPersonPrice)} Per Person)`;
+
+            const hotelBody = document.getElementById('pdfHotelTableBody');
+            const activeStops = state.routeStops.filter(s => s.nights > 0);
+            if (activeStops.length > 0) {
+                hotelBody.innerHTML = activeStops.map(stop => {
+                    const d = pricingConfig.destinations[stop.destId];
+                    return `
+                        <tr>
+                            <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-bold text-emerald-950">${d.defaultHotel}</td>
+                            <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-semibold text-slate-700 uppercase">${d.name} (${stop.nights}N)</td>
+                            <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-semibold text-amber-800">${d.category}</td>
+                            <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-semibold text-slate-700">${d.roomType}</td>
+                            <td class="no-print py-2 px-2 text-center">
+                                <button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 hover:text-rose-700 p-1 cursor-pointer" title="Remove row">✕</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            const activeVehicle = state.cabMode === 'route'
+                ? `Private AC ${state.cabVehicle === 'ertiga' ? 'Ertiga' : 'Swift Dzire'}`
+                : (state.vehicleNotes.trim() || 'Private AC Cab');
+
+            document.getElementById('pdfInclusionsList').innerHTML = [
+                `<li>Accommodation with base category ${calc.rooms} room${calc.rooms > 1 ? 's' : ''} on ${calc.payingPax} sharing</li>`,
+                `<li>Daily Breakfast in hotel</li>`,
+                `<li>${activeVehicle} for all transfers &amp; sightseeing exactly as per the itinerary</li>`,
+                calc.houseboatNights > 0 ? `<li>Breakfast + Dinner + Lunch in Alleppey Houseboat</li>` : '',
+                `<li>Toll, Parking, driver's Bata, road tax &amp; fuel charges</li>`,
+                `<li>Pick up &amp; Drop from Airport / Railway Station &amp; all applicable hotel taxes</li>`,
+                `<li>5% GST</li>`
+            ].filter(Boolean).join('');
+
+            renderPdfDayPages();
+            lucide.createIcons();
+        }
+
+        function bindEvents() {
+            document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+            document.getElementById('regenerateItineraryBtn').addEventListener('click', () => {
+                syncBrochure();
+                showToast('PDF brochure synced with latest route & prices');
+            });
+            document.getElementById('printBrochureBtn').addEventListener('click', () => window.print());
+
+            document.getElementById('addPdfHotelRowBtn').addEventListener('click', () => {
+                const hotelBody = document.getElementById('pdfHotelTableBody');
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-bold text-emerald-950">NEW HOTEL</td>
+                    <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-semibold text-slate-700 uppercase">KERALA</td>
+                    <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-semibold text-amber-800">3-STAR</td>
+                    <td contenteditable="true" class="pdf-editable py-2.5 px-3.5 font-semibold text-slate-700">DELUXE</td>
+                    <td class="no-print py-2 px-2 text-center">
+                        <button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 hover:text-rose-700 p-1 cursor-pointer" title="Remove row">✕</button>
+                    </td>
+                `;
+                hotelBody.appendChild(tr);
+            });
+
+            let pendingImageTarget = null;
+            const imagePicker = document.getElementById('brochureImagePicker');
+            document.addEventListener('click', (e) => {
+                const imgBtn = e.target.closest('button[data-change-img]');
+                if (!imgBtn) return;
+                pendingImageTarget = imgBtn.dataset.changeImg;
+                imagePicker.value = '';
+                imagePicker.click();
+            });
+
+            imagePicker.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !pendingImageTarget) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const dataUrl = ev.target.result;
+                    if (pendingImageTarget === 'cover') {
+                        const imgEl = document.getElementById('pdfCoverImgEl');
+                        const svgEl = document.getElementById('pdfCoverSvgEl');
+                        imgEl.src = dataUrl;
+                        imgEl.classList.remove('hidden');
+                        svgEl.classList.add('hidden');
+                    } else if (pendingImageTarget === 'footer') {
+                        const fImg = document.getElementById('pdfFooterImgEl');
+                        const fBlock = document.getElementById('pdfFooterBadgeBlock');
+                        fImg.src = dataUrl;
+                        fImg.classList.remove('hidden');
+                        fBlock.classList.add('hidden');
+                    } else if (pendingImageTarget.startsWith('day-')) {
+                        const dayNum = Number(pendingImageTarget.split('-')[1]);
+                        state.customImages.days[dayNum] = dataUrl;
+                        renderPdfDayPages();
+                        lucide.createIcons();
+                    }
+                    showToast('Brochure image updated');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            bindEvents();
+            syncBrochure();
+        });
+    </script>
+</body>
+</html>
