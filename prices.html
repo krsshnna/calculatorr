@@ -353,10 +353,15 @@
                 return `
                     <tr>
                         <td class="py-3 px-4">
-                            <div class="font-bold theme-text-primary">${d.name}</div>
-                            <span class="inline-block mt-0.5 px-2 py-0.5 text-[10px] font-semibold rounded-md border ${isBoat ? 'theme-teal-badge' : 'theme-gold-badge'}">
-                                ${isBoat ? 'Houseboat' : 'Hotel'}
-                            </span>
+                            <div class="flex items-center gap-2.5">
+                                <img src="${d.image}" alt="${d.name}" class="w-12 h-9 rounded-lg object-cover border border-kasavu-400/40 shrink-0">
+                                <div>
+                                    <div class="font-bold theme-text-primary">${d.name}</div>
+                                    <span class="inline-block mt-0.5 px-2 py-0.5 text-[10px] font-semibold rounded-md border ${isBoat ? 'theme-teal-badge' : 'theme-gold-badge'}">
+                                        ${isBoat ? 'Houseboat' : 'Hotel'}
+                                    </span>
+                                </div>
+                            </div>
                         </td>
                         <td class="py-3 px-3">
                             <div class="relative w-28">

@@ -102,6 +102,7 @@ function getDefaultPricingConfig() {
         destinations: {
             kochi: {
                 id: 'kochi',
+                image: 'images/kochi.jpg',
                 name: 'Kochi',
                 type: 'hotel',
                 ratePerNight: 2400,
@@ -111,6 +112,7 @@ function getDefaultPricingConfig() {
             },
             munnar: {
                 id: 'munnar',
+                image: 'images/munnar.jpg',
                 name: 'Munnar',
                 type: 'hotel',
                 ratePerNight: 2400,
@@ -120,6 +122,7 @@ function getDefaultPricingConfig() {
             },
             thekkady: {
                 id: 'thekkady',
+                image: 'images/thekkady.jpg',
                 name: 'Thekkady',
                 type: 'hotel',
                 ratePerNight: 2400,
@@ -129,6 +132,7 @@ function getDefaultPricingConfig() {
             },
             alleppey: {
                 id: 'alleppey',
+                image: 'images/alleppey.jpg',
                 name: 'Alleppey',
                 type: 'houseboat',
                 ratePerNight: 5500,
@@ -138,6 +142,7 @@ function getDefaultPricingConfig() {
             },
             varkala: {
                 id: 'varkala',
+                image: 'images/varkala.jpg',
                 name: 'Varkala',
                 type: 'hotel',
                 ratePerNight: 2400,
@@ -147,6 +152,7 @@ function getDefaultPricingConfig() {
             },
             kollam: {
                 id: 'kollam',
+                image: 'images/kollam.jpg',
                 name: 'Kollam',
                 type: 'hotel',
                 ratePerNight: 2400,
@@ -156,6 +162,7 @@ function getDefaultPricingConfig() {
             },
             trivandrum: {
                 id: 'trivandrum',
+                image: 'images/trivandrum.jpg',
                 name: 'Trivandrum',
                 type: 'hotel',
                 ratePerNight: 2400,
@@ -193,6 +200,7 @@ function getDefaultPricingConfig() {
             marginType: 'fixed', // 'fixed' | 'percent'
             marginValue: 0,
             agencyName: 'SPTL INDIA HOLIDAYS',
+            defaultCoverBanner: 'images/kerala-banner.jpg',
             supportPhone: '9266851237',
             validityText: 'The deal is valid for travel till 12 Dec 2026.'
         }
@@ -208,7 +216,7 @@ function loadPricingConfig() {
         return {
             globalRates: { ...fallback.globalRates, ...(parsed.globalRates || {}) },
             destinations: Object.keys(fallback.destinations).reduce((acc, key) => {
-                acc[key] = { ...fallback.destinations[key], ...((parsed.destinations && parsed.destinations[key]) || {}) };
+                acc[key] = { ...fallback.destinations[key], ...((parsed.destinations && parsed.destinations[key]) || {}), image: fallback.destinations[key].image };
                 return acc;
             }, {}),
             cabTiers: {
